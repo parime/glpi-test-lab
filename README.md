@@ -1,5 +1,11 @@
 # glpi-test-lab
 
+[![Barrière qualité](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-test-lab&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=parime_glpi-test-lab)
+[![Couverture](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-test-lab&metric=coverage)](https://sonarcloud.io/summary/new_code?id=parime_glpi-test-lab)
+[![Fiabilité](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-test-lab&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=parime_glpi-test-lab)
+[![Sécurité](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-test-lab&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=parime_glpi-test-lab)
+[![Maintenabilité](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-test-lab&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=parime_glpi-test-lab)
+
 Infrastructure de test des plugins GLPI de parime, **reproductible et versionnée** : instances
 GLPI 11 et 12, puis (lots suivants) les logiciels que les connecteurs des plugins interrogent
 (Portainer, What's Up Docker, Harbor, Forgejo, Zabbix, Wazuh, FreePBX, Active Directory, pfSense…).
