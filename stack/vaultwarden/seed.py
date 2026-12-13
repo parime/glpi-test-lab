@@ -160,7 +160,7 @@ def master_key(email):
 def master_hash(mkey):
     # Hachage du mot de passe maître envoyé au serveur : PBKDF2-SHA256 à 1 itération, imposé par le
     # protocole Bitwarden (livre blanc de sécurité) ; l'étirement coûteux est fait par master_key().
-    return b64(hashlib.pbkdf2_hmac("sha256", mkey, PASSWORD.encode(), 1, 32))  # NOSONAR (protocole Bitwarden)
+    return b64(hashlib.pbkdf2_hmac("sha256", mkey, PASSWORD.encode(), 1, 32))  # NOSONAR
 
 
 def stretch(mkey):
@@ -176,7 +176,7 @@ def enc(data, key):
     plain = padder.update(data) + padder.finalize()
     # AES-CBC imposé par le format EncString de type 2 de Bitwarden, authentifié par HMAC-SHA256
     # (chiffrer puis authentifier) : le serveur et les clients officiels n'acceptent que ce format.
-    encryptor = Cipher(algorithms.AES(key[:32]), modes.CBC(iv)).encryptor()  # NOSONAR (EncString type 2)
+    encryptor = Cipher(algorithms.AES(key[:32]), modes.CBC(iv)).encryptor()  # NOSONAR
     ct = encryptor.update(plain) + encryptor.finalize()
     mac = hmac.new(key[32:], iv + ct, hashlib.sha256).digest()
     return "2.%s|%s|%s" % (b64(iv), b64(ct), b64(mac))
@@ -190,7 +190,7 @@ def dec(encstring, key):
     if not hmac.compare_digest(mac, hmac.new(key[32:], iv + ct, hashlib.sha256).digest()):
         raise SystemExit("lab [vaultwarden] : MAC invalide (mot de passe maître changé ?)")
     # MAC vérifié ci-dessus avant tout déchiffrement (EncString type 2 de Bitwarden).
-    decryptor = Cipher(algorithms.AES(key[:32]), modes.CBC(iv)).decryptor()  # NOSONAR (EncString type 2)
+    decryptor = Cipher(algorithms.AES(key[:32]), modes.CBC(iv)).decryptor()  # NOSONAR
     plain = decryptor.update(ct) + decryptor.finalize()
     unpadder = padding.PKCS7(128).unpadder()
     return unpadder.update(plain) + unpadder.finalize()
@@ -198,7 +198,7 @@ def dec(encstring, key):
 
 # RSA-OAEP avec SHA-1 imposé par le format EncString de type 4 de Bitwarden (partage des clés
 # d'organisation) ; SHA-1 reste sûr dans OAEP, qui n'en exige pas la résistance aux collisions.
-OAEP = rsa_padding.OAEP(mgf=rsa_padding.MGF1(hashes.SHA1()), algorithm=hashes.SHA1(), label=None)  # NOSONAR (EncString type 4)
+OAEP = rsa_padding.OAEP(mgf=rsa_padding.MGF1(hashes.SHA1()), algorithm=hashes.SHA1(), label=None)  # NOSONAR
 
 
 def rsa_enc(data, public_der):
@@ -225,7 +225,7 @@ def totp(secret_b32, at=None):
     counter = int((at or time.time()) // 30)
     # HMAC-SHA1 : algorithme par défaut de TOTP (RFC 6238), seul accepté par Bitwarden et les
     # applications d'authentification ; HMAC-SHA1 n'est pas affaibli par les collisions SHA-1.
-    digest = hmac.new(key, struct.pack(">Q", counter), hashlib.sha1).digest()  # NOSONAR (RFC 6238)
+    digest = hmac.new(key, struct.pack(">Q", counter), hashlib.sha1).digest()  # NOSONAR
     offset = digest[-1] & 0x0F
     return "%06d" % ((struct.unpack(">I", digest[offset:offset + 4])[0] & 0x7FFFFFFF) % 1000000)
 
