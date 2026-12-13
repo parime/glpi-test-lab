@@ -15,7 +15,7 @@ SOMME="$3"
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
 apt-get install -y -qq ca-certificates curl xorriso >/dev/null
-curl -fsSL -o /usr/share/keyrings/proxmox-archive-keyring.gpg \
+curl -fsSL --proto '=https' --tlsv1.2 -o /usr/share/keyrings/proxmox-archive-keyring.gpg \
     https://enterprise.proxmox.com/debian/proxmox-archive-keyring-trixie.gpg
 echo '136673be77aba35dcce385b28737689ad64fd785a797e57897589aed08db6e45  /usr/share/keyrings/proxmox-archive-keyring.gpg' | sha256sum -c -
 cat >/etc/apt/sources.list.d/proxmox.sources <<'EOF'
@@ -29,7 +29,7 @@ apt-get update -qq
 apt-get install -y -qq proxmox-auto-install-assistant >/dev/null
 proxmox-auto-install-assistant validate-answer /travail/answer.toml
 mkdir -p /source /sortie
-curl -fsSL -o "/source/$ISO" "$BASE$ISO"
+curl -fsSL --proto '=https' --tlsv1.2 -o "/source/$ISO" "$BASE$ISO"
 echo "$SOMME  /source/$ISO" | sha256sum -c -
 proxmox-auto-install-assistant prepare-iso "/source/$ISO" --fetch-from iso \
     --answer-file /travail/answer.toml --on-first-boot /travail/premier-demarrage.sh \
