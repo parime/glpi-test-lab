@@ -5,7 +5,7 @@
 FROM node:22.23.5-alpine3.24
 ARG BW_VERSION=2026.10.1
 RUN apk add --no-cache python3 py3-cryptography jq \
- && npm install -g --omit=dev --no-audit --no-fund "@bitwarden/cli@${BW_VERSION}" \
+ && npm install -g --omit=dev --ignore-scripts --no-audit --no-fund "@bitwarden/cli@${BW_VERSION}" \
  && npm cache clean --force \
  && bw --version
 USER node
