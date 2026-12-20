@@ -156,6 +156,7 @@ avec `--force`. `lab` ne touche qu'aux piles `lab-*` : jamais aux conteneurs de 
 | `.env.example` | modèle des réglages locaux (`.env` est généré) |
 | `docs/` | architecture, ports, mémoire, compatibilité, procédures |
 | `compat/` | modifications proposées aux scripts de glpi-test-env |
+| `samples/` | fichiers d'exemple réels des imports des plugins (IaC, SBOM, VEX...), avec leur mode d'import ([samples/README.md](samples/README.md)) |
 
 ## Documentation
 
