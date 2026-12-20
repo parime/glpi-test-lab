@@ -253,6 +253,39 @@ function importerFinops(int $entite, string $dossier): void
     );
 }
 
+// ---------------------------------------------------------------- Import de Docker Inventory.
+
+/** Rapports d'analyse d'images (Trivy, Grype), dans l'ordre d'import. */
+const RAPPORTS_IMAGES = [
+    'trivy-alpine-3.19.0.json',
+    'grype-alpine-3.19.0.json',
+    'trivy-nginx-1.25.3-alpine.json',
+    'grype-nginx-1.25.3-alpine.json',
+];
+
+function importerImages(int $entite, string $dossier): void
+{
+    $classe = \GlpiPlugin\Dockerinventory\ImageScan::class;
+    if (!pluginActif('dockerinventory') || !class_exists($classe) || !method_exists($classe, 'import')) {
+        foreach (RAPPORTS_IMAGES as $f) {
+            noter("images/$f", 'Docker Inventory, analyses d\'images', '-', 'IGNORÉ (plugin absent, inactif ou sans import d\'analyses)');
+        }
+        return;
+    }
+    \Session::changeActiveEntities($entite, false);
+    foreach (RAPPORTS_IMAGES as $f) {
+        // Une analyse par image, tag et empreinte : le rapport de Grype remplace celui de Trivy
+        // pour la même image (comportement du plugin).
+        $r = $classe::import((string) file_get_contents("$dossier/images/$f"), $f);
+        noter(
+            "images/$f",
+            'Docker Inventory, analyses d\'images',
+            preg_replace('/^[^:]*: /', '', strip_tags((string) $r['message'])),
+            $r['ok'] ? 'OK' : 'ÉCHEC (' . strip_tags((string) $r['message']) . ')'
+        );
+    }
+}
+
 // ---------------------------------------------------------------- Nettoyage.
 
 /**
@@ -267,6 +300,7 @@ function nettoyer(): void
         \Session::changeActiveEntities($entite, false);
         nettoyerGrc($entite);
         nettoyerFinops($entite);
+        nettoyerImages($entite);
     }
     nettoyerOscal();
     if ($entite > 0) {
@@ -310,6 +344,19 @@ function nettoyerGrc(int $entite): void
         $n += $appliance->delete(['id' => $id], true) ? 1 : 0;
     }
     noter('iac/*, sbom/*, vex/*', 'GRC, applications de test (SBOM, VEX, IaC)', $n . ' supprimées', 'OK');
+}
+
+function nettoyerImages(int $entite): void
+{
+    $classe = \GlpiPlugin\Dockerinventory\ImageScan::class;
+    if (!pluginActif('dockerinventory') || !class_exists($classe) || !method_exists($classe, 'remove')) {
+        return;
+    }
+    $n = 0;
+    foreach ((new $classe())->find(['entities_id' => $entite]) as $row) {
+        $n += $classe::remove((int) $row['id']) ? 1 : 0;
+    }
+    noter('images/*', 'Docker Inventory, analyses d\'images', $n . ' supprimées', 'OK');
 }
 
 function nettoyerFinops(int $entite): void
@@ -371,6 +418,7 @@ if ($action === 'importer') {
         importerOscal($dossier);
     }
     importerFinops($entite, $dossier);
+    importerImages($entite, $dossier);
 } else {
     nettoyer();
 }
