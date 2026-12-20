@@ -1,0 +1,85 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://openvex.dev/docs/public/vex-f8e7b39ed0e5d9b3fdc6ee529f2da1c62f244508bbd3cfc29775d92619f9f013",
+  "author": "Equipe securite de la boutique fictive",
+  "role": "Editeur du logiciel",
+  "timestamp": "2026-12-20T20:26:15.309632619Z",
+  "last_updated": "2026-12-20T20:26:15.369643955Z",
+  "version": 4,
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "CVE-2021-23337"
+      },
+      "timestamp": "2026-12-20T20:26:15.309633501Z",
+      "products": [
+        {
+          "@id": "pkg:npm/boutique-web@1.0.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/lodash@4.17.15"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "La fonction template de lodash n est jamais appelee par la vitrine."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2020-8203"
+      },
+      "timestamp": "2026-12-20T20:26:15.329283997Z",
+      "products": [
+        {
+          "@id": "pkg:npm/boutique-web@1.0.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/lodash@4.17.15"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Mettre lodash a jour en 4.17.21 ou plus recent.",
+      "action_statement_timestamp": "2026-12-20T20:26:15.329283997Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2021-44906"
+      },
+      "timestamp": "2026-12-20T20:26:15.350411058Z",
+      "products": [
+        {
+          "@id": "pkg:npm/boutique-web@1.0.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/minimist@1.2.0"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "status_notes": "Analyse en cours par l equipe de developpement."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2021-3749"
+      },
+      "timestamp": "2026-12-20T20:26:15.369644656Z",
+      "products": [
+        {
+          "@id": "pkg:npm/boutique-web@1.0.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/axios@0.21.0"
+            }
+          ]
+        }
+      ],
+      "status": "fixed",
+      "status_notes": "Corrige dans la version 1.0.1 de la vitrine (axios 0.21.2)."
+    }
+  ]
+}

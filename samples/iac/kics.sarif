@@ -1,0 +1,2680 @@
+{
+	"$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+	"version": "2.1.0",
+	"runs": [
+		{
+			"tool": {
+				"driver": {
+					"name": "KICS",
+					"version": "v2.2.3",
+					"fullName": "Keeping Infrastructure as Code Secure",
+					"informationUri": "https://www.kics.io/",
+					"rules": [
+						{
+							"id": "35113e6f-2c6b-414d-beec-7a9482d3b2d1",
+							"name": "RDS DB Instance Publicly Accessible",
+							"shortDescription": {
+								"text": "RDS DB Instance Publicly Accessible"
+							},
+							"fullDescription": {
+								"text": "RDS must not be defined with public interface, which means the field 'publicly_accessible' should not be set to 'true' (default is 'false')."
+							},
+							"defaultConfiguration": {
+								"level": "error"
+							},
+							"helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/db_instance#publicly_accessible",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT007",
+										"index": 10,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "8.7"
+							}
+						},
+						{
+							"id": "dd29336b-fe57-445b-a26e-e6aa867ae609",
+							"name": "Container Is Privileged",
+							"shortDescription": {
+								"text": "Container Is Privileged"
+							},
+							"fullDescription": {
+								"text": "Privileged containers lack essential security restrictions and should be avoided by removing the 'privileged' flag or by changing its value to false"
+							},
+							"defaultConfiguration": {
+								"level": "error"
+							},
+							"helpUri": "https://kubernetes.io/docs/concepts/workloads/pods/#privileged-mode-for-containers",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT007",
+										"index": 10,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "7.7"
+							}
+						},
+						{
+							"id": "08bd0760-8752-44e1-9779-7bb369b2b4e4",
+							"name": "DB Instance Storage Not Encrypted",
+							"shortDescription": {
+								"text": "DB Instance Storage Not Encrypted"
+							},
+							"fullDescription": {
+								"text": "AWS DB Instance should have its storage encrypted by setting the parameter to 'true'. The storage_encrypted default value is 'false'."
+							},
+							"defaultConfiguration": {
+								"level": "error"
+							},
+							"helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/db_instance#storage_encrypted",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT006",
+										"index": 12,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "7.1"
+							}
+						},
+						{
+							"id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+							"name": "Missing User Instruction",
+							"shortDescription": {
+								"text": "Missing User Instruction"
+							},
+							"fullDescription": {
+								"text": "Always set a user in the runtime stage of your Dockerfile. Without it, the container defaults to root, even if earlier build stages define a user."
+							},
+							"defaultConfiguration": {
+								"level": "error"
+							},
+							"helpUri": "https://docs.docker.com/engine/reference/builder/#user",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT005",
+										"index": 9,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "7.7"
+							}
+						},
+						{
+							"id": "5572cc5e-1e4c-4113-92a6-7a8a3bd25e6d",
+							"name": "Privilege Escalation Allowed",
+							"shortDescription": {
+								"text": "Privilege Escalation Allowed"
+							},
+							"fullDescription": {
+								"text": "Containers should not run with allowPrivilegeEscalation in order to prevent them from gaining more privileges than their parent process"
+							},
+							"defaultConfiguration": {
+								"level": "error"
+							},
+							"helpUri": "https://kubernetes.io/docs/tasks/configure-pod-container/security-context/",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT007",
+										"index": 10,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "7.7"
+							}
+						},
+						{
+							"id": "381c3f2a-ef6f-4eff-99f7-b169cda3422c",
+							"name": "Sensitive Port Is Exposed To Entire Network",
+							"shortDescription": {
+								"text": "Sensitive Port Is Exposed To Entire Network"
+							},
+							"fullDescription": {
+								"text": "A sensitive port, such as port 23 or port 110, is open for the whole network in either TCP or UDP protocol"
+							},
+							"defaultConfiguration": {
+								"level": "error"
+							},
+							"helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/security_group",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT009",
+										"index": 2,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "7.7"
+							}
+						},
+						{
+							"id": "4728cd65-a20c-49da-8b31-9c08b423e4db",
+							"name": "Unrestricted Security Group Ingress",
+							"shortDescription": {
+								"text": "Unrestricted Security Group Ingress"
+							},
+							"fullDescription": {
+								"text": "Security groups allow ingress from 0.0.0.0:0 and/or ::/0"
+							},
+							"defaultConfiguration": {
+								"level": "error"
+							},
+							"helpUri": "https://www.terraform.io/docs/providers/aws/r/security_group.html",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT009",
+										"index": 2,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "7.2"
+							}
+						},
+						{
+							"id": "965a08d7-ef86-4f14-8792-4a3b2098937e",
+							"name": "Apt Get Install Pin Version Not Defined",
+							"shortDescription": {
+								"text": "Apt Get Install Pin Version Not Defined"
+							},
+							"fullDescription": {
+								"text": "When installing a package, its pin version should be defined"
+							},
+							"defaultConfiguration": {
+								"level": "warning"
+							},
+							"helpUri": "https://docs.docker.com/develop/develop-images/dockerfile_best-practices/",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT013",
+										"index": 14,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "5.7"
+							}
+						},
+						{
+							"id": "cf34805e-3872-4c08-bf92-6ff7bb0cfadb",
+							"name": "Container Running As Root",
+							"shortDescription": {
+								"text": "Container Running As Root"
+							},
+							"fullDescription": {
+								"text": "Containers should only run as non-root user. This limits the exploitability of security misconfigurations and restricts an attacker's possibilities in case of compromise"
+							},
+							"defaultConfiguration": {
+								"level": "warning"
+							},
+							"helpUri": "https://kubernetes.io/docs/tasks/configure-pod-container/security-context/",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT004",
+										"index": 8,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "5.8"
+							}
+						},
+						{
+							"id": "02323c00-cdc3-4fdc-a310-4f2b3e7a1660",
+							"name": "Container Running With Low UID",
+							"shortDescription": {
+								"text": "Container Running With Low UID"
+							},
+							"fullDescription": {
+								"text": "Check if containers are running with low UID, which might cause conflicts with the host's user table."
+							},
+							"defaultConfiguration": {
+								"level": "warning"
+							},
+							"helpUri": "https://kubernetes.io/docs/tasks/configure-pod-container/security-context/",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT004",
+										"index": 8,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "4.9"
+							}
+						},
+						{
+							"id": "88fd05e0-ac0e-43d2-ba6d-fc0ba60ae1a6",
+							"name": "IAM Database Auth Not Enabled",
+							"shortDescription": {
+								"text": "IAM Database Auth Not Enabled"
+							},
+							"fullDescription": {
+								"text": "IAM Database Auth Enabled should be configured to true when using compatible engine and version"
+							},
+							"defaultConfiguration": {
+								"level": "warning"
+							},
+							"helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/db_instance#iam_database_authentication_enabled",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT006",
+										"index": 12,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "5.9"
+							}
+						},
+						{
+							"id": "f45ea400-6bbe-4501-9fc7-1c3d75c32067",
+							"name": "Image Version Using 'latest'",
+							"shortDescription": {
+								"text": "Image Version Using 'latest'"
+							},
+							"fullDescription": {
+								"text": "When building images, always tag them with useful tags which codify version information, intended destination (prod or test, for instance), stability, or other information that is useful when deploying the application in different environments. Do not rely on the automatically-created latest tag"
+							},
+							"defaultConfiguration": {
+								"level": "warning"
+							},
+							"helpUri": "https://docs.docker.com/develop/dev-best-practices/",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT004",
+										"index": 8,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "5.1"
+							}
+						},
+						{
+							"id": "b14d1bc4-a208-45db-92f0-e21f8e2588e9",
+							"name": "Memory Limits Not Defined",
+							"shortDescription": {
+								"text": "Memory Limits Not Defined"
+							},
+							"fullDescription": {
+								"text": "Memory limits should be defined for each container. This prevents potential resource exhaustion by ensuring that containers consume not more than the designated amount of memory"
+							},
+							"defaultConfiguration": {
+								"level": "warning"
+							},
+							"helpUri": "https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT011",
+										"index": 4,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "5.5"
+							}
+						},
+						{
+							"id": "229588ef-8fde-40c8-8756-f4f2b5825ded",
+							"name": "Memory Requests Not Defined",
+							"shortDescription": {
+								"text": "Memory Requests Not Defined"
+							},
+							"fullDescription": {
+								"text": "Memory requests should be defined for each container. This allows the kubelet to reserve the requested amount of system resources and prevents over-provisioning on individual nodes"
+							},
+							"defaultConfiguration": {
+								"level": "warning"
+							},
+							"helpUri": "https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT011",
+										"index": 4,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "5.5"
+							}
+						},
+						{
+							"id": "dbbc6705-d541-43b0-b166-dd4be8208b54",
+							"name": "NET_RAW Capabilities Not Being Dropped",
+							"shortDescription": {
+								"text": "NET_RAW Capabilities Not Being Dropped"
+							},
+							"fullDescription": {
+								"text": "Containers should drop 'ALL' or at least 'NET_RAW' capabilities"
+							},
+							"defaultConfiguration": {
+								"level": "warning"
+							},
+							"helpUri": "https://kubernetes.io/docs/tasks/configure-pod-container/security-context/",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT007",
+										"index": 10,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "6.2"
+							}
+						},
+						{
+							"id": "1dc73fb4-5b51-430c-8c5f-25dcf9090b02",
+							"name": "RDS With Backup Disabled",
+							"shortDescription": {
+								"text": "RDS With Backup Disabled"
+							},
+							"fullDescription": {
+								"text": "Make sure the AWS RDS configuration has automatic backup configured. If the retention period is equal to 0 there is no backup"
+							},
+							"defaultConfiguration": {
+								"level": "warning"
+							},
+							"helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/db_instance",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT003",
+										"index": 15,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "5.4"
+							}
+						},
+						{
+							"id": "8d7f7b8c-6c7c-40f8-baa6-62006c6c7b56",
+							"name": "RDS Without Logging",
+							"shortDescription": {
+								"text": "RDS Without Logging"
+							},
+							"fullDescription": {
+								"text": "RDS does not have any kind of logger"
+							},
+							"defaultConfiguration": {
+								"level": "warning"
+							},
+							"helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/db_instance#enabled_cloudwatch_logs_exports",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT010",
+										"index": 3,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "5.1"
+							}
+						},
+						{
+							"id": "a659f3b5-9bf0-438a-bd9a-7d3a6427f1e3",
+							"name": "Readiness Probe Is Not Configured",
+							"shortDescription": {
+								"text": "Readiness Probe Is Not Configured"
+							},
+							"fullDescription": {
+								"text": "Check if Readiness Probe is not configured."
+							},
+							"defaultConfiguration": {
+								"level": "warning"
+							},
+							"helpUri": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/#define-readiness-probes",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT002",
+										"index": 11,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "5.1"
+							}
+						},
+						{
+							"id": "d0cc8694-fcad-43ff-ac86-32331d7e867f",
+							"name": "S3 Bucket Allows Public ACL",
+							"shortDescription": {
+								"text": "S3 Bucket Allows Public ACL"
+							},
+							"fullDescription": {
+								"text": "S3 bucket allows public ACL"
+							},
+							"defaultConfiguration": {
+								"level": "warning"
+							},
+							"helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_public_access_block",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT001",
+										"index": 7,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "6.2"
+							}
+						},
+						{
+							"id": "1a4bc881-9f69-4d44-8c9a-d37d08f54c50",
+							"name": "S3 Bucket Allows Public Policy",
+							"shortDescription": {
+								"text": "S3 Bucket Allows Public Policy"
+							},
+							"fullDescription": {
+								"text": "S3 bucket allows public policy"
+							},
+							"defaultConfiguration": {
+								"level": "warning"
+							},
+							"helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_public_access_block",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT001",
+										"index": 7,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "7.2"
+							}
+						},
+						{
+							"id": "f861041c-8c9f-4156-acfc-5e6e524f5884",
+							"name": "S3 Bucket Logging Disabled",
+							"shortDescription": {
+								"text": "S3 Bucket Logging Disabled"
+							},
+							"fullDescription": {
+								"text": "Server Access Logging should be enabled on S3 Buckets so that all changes are logged and trackable"
+							},
+							"defaultConfiguration": {
+								"level": "warning"
+							},
+							"helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT010",
+										"index": 3,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "5.1"
+							}
+						},
+						{
+							"id": "4fa66806-0dd9-4f8d-9480-3174d39c7c91",
+							"name": "S3 Bucket Without Ignore Public ACL",
+							"shortDescription": {
+								"text": "S3 Bucket Without Ignore Public ACL"
+							},
+							"fullDescription": {
+								"text": "S3 bucket without ignore public ACL"
+							},
+							"defaultConfiguration": {
+								"level": "warning"
+							},
+							"helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_public_access_block",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT007",
+										"index": 10,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "6.2"
+							}
+						},
+						{
+							"id": "568a4d22-3517-44a6-a7ad-6a7eed88722c",
+							"name": "S3 Bucket Without Versioning",
+							"shortDescription": {
+								"text": "S3 Bucket Without Versioning"
+							},
+							"fullDescription": {
+								"text": "S3 bucket should have versioning enabled"
+							},
+							"defaultConfiguration": {
+								"level": "warning"
+							},
+							"helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket#versioning",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT003",
+										"index": 15,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "5.7"
+							}
+						},
+						{
+							"id": "f377b83e-bd07-4f48-a591-60c82b14a78b",
+							"name": "Seccomp Profile Is Not Configured",
+							"shortDescription": {
+								"text": "Seccomp Profile Is Not Configured"
+							},
+							"fullDescription": {
+								"text": "Containers should be configured with a secure Seccomp profile to restrict potentially dangerous syscalls"
+							},
+							"defaultConfiguration": {
+								"level": "warning"
+							},
+							"helpUri": "https://kubernetes.io/docs/tutorials/security/seccomp/#create-pod-that-uses-the-container-runtime-default-seccomp-profile",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT007",
+										"index": 10,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "6.8"
+							}
+						},
+						{
+							"id": "65905cec-d691-4320-b320-2000436cb696",
+							"name": "Security Group With Unrestricted Access To SSH",
+							"shortDescription": {
+								"text": "Security Group With Unrestricted Access To SSH"
+							},
+							"fullDescription": {
+								"text": "'SSH' (TCP:22) should not be public in AWS Security Group"
+							},
+							"defaultConfiguration": {
+								"level": "warning"
+							},
+							"helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/security_group",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT009",
+										"index": 2,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "5.2"
+							}
+						},
+						{
+							"id": "48471392-d4d0-47c0-b135-cdec95eb3eef",
+							"name": "Service Account Token Automount Not Disabled",
+							"shortDescription": {
+								"text": "Service Account Token Automount Not Disabled"
+							},
+							"fullDescription": {
+								"text": "Service Account Tokens are automatically mounted even if not necessary"
+							},
+							"defaultConfiguration": {
+								"level": "warning"
+							},
+							"helpUri": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/#use-the-default-service-account-to-access-the-api-server",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT008",
+										"index": 1,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "6.8"
+							}
+						},
+						{
+							"id": "4ac0e2b7-d2d2-4af7-8799-e8de6721ccda",
+							"name": "CPU Limits Not Set",
+							"shortDescription": {
+								"text": "CPU Limits Not Set"
+							},
+							"fullDescription": {
+								"text": "CPU limits should be set because if the system has CPU time free, a container is guaranteed to be allocated as much CPU as it requests"
+							},
+							"defaultConfiguration": {
+								"level": "note"
+							},
+							"helpUri": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT011",
+										"index": 4,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "2.9"
+							}
+						},
+						{
+							"id": "ca469dd4-c736-448f-8ac1-30a642705e0a",
+							"name": "CPU Requests Not Set",
+							"shortDescription": {
+								"text": "CPU Requests Not Set"
+							},
+							"fullDescription": {
+								"text": "CPU requests should be set to ensure the sum of the resource requests of the scheduled Containers is less than the capacity of the node"
+							},
+							"defaultConfiguration": {
+								"level": "note"
+							},
+							"helpUri": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT011",
+										"index": 4,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "2.9"
+							}
+						},
+						{
+							"id": "4b410d24-1cbe-4430-a632-62c9a931cf1c",
+							"name": "Curl or Wget Instead of Add",
+							"shortDescription": {
+								"text": "Curl or Wget Instead of Add"
+							},
+							"fullDescription": {
+								"text": "Use of Curl or Wget should be done instead of Add to fetch packages from remote URLs due to the use of Add being strongly discouraged"
+							},
+							"defaultConfiguration": {
+								"level": "note"
+							},
+							"helpUri": "https://docs.docker.com/develop/develop-images/dockerfile_best-practices/",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT004",
+										"index": 8,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "2.8"
+							}
+						},
+						{
+							"id": "5907595b-5b6d-4142-b173-dbb0e73fbff8",
+							"name": "Exposing Port 22 (SSH)",
+							"shortDescription": {
+								"text": "Exposing Port 22 (SSH)"
+							},
+							"fullDescription": {
+								"text": "Expose only the ports that your application needs and avoid exposing ports like SSH (22)"
+							},
+							"defaultConfiguration": {
+								"level": "note"
+							},
+							"helpUri": "https://sysdig.com/blog/dockerfile-best-practices/",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT004",
+										"index": 8,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "2.9"
+							}
+						},
+						{
+							"id": "b03a748a-542d-44f4-bb86-9199ab4fd2d5",
+							"name": "Healthcheck Instruction Missing",
+							"shortDescription": {
+								"text": "Healthcheck Instruction Missing"
+							},
+							"fullDescription": {
+								"text": "Ensure that HEALTHCHECK is being used. The HEALTHCHECK instruction tells Docker how to test a container to check that it is still working"
+							},
+							"defaultConfiguration": {
+								"level": "note"
+							},
+							"helpUri": "https://docs.docker.com/engine/reference/builder/#healthcheck",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT007",
+										"index": 10,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "3.6"
+							}
+						},
+						{
+							"id": "e592a0c5-5bdb-414c-9066-5dba7cdea370",
+							"name": "IAM Access Analyzer Not Enabled",
+							"shortDescription": {
+								"text": "IAM Access Analyzer Not Enabled"
+							},
+							"fullDescription": {
+								"text": "IAM Access Analyzer should be enabled and configured to continuously monitor resource permissions"
+							},
+							"defaultConfiguration": {
+								"level": "note"
+							},
+							"helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/accessanalyzer_analyzer",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT004",
+										"index": 8,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "3.5"
+							}
+						},
+						{
+							"id": "7c81d34c-8e5a-402b-9798-9f442630e678",
+							"name": "Image Without Digest",
+							"shortDescription": {
+								"text": "Image Without Digest"
+							},
+							"fullDescription": {
+								"text": "Images should be specified together with their digests to ensure integrity"
+							},
+							"defaultConfiguration": {
+								"level": "note"
+							},
+							"helpUri": "https://kubernetes.io/docs/concepts/containers/images/#updating-images",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT007",
+										"index": 10,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "4.1"
+							}
+						},
+						{
+							"id": "583053b7-e632-46f0-b989-f81ff8045385",
+							"name": "Invalid Image Tag",
+							"shortDescription": {
+								"text": "Invalid Image Tag"
+							},
+							"fullDescription": {
+								"text": "Image tag must be defined and not be empty or equal to latest."
+							},
+							"defaultConfiguration": {
+								"level": "note"
+							},
+							"helpUri": "https://kubernetes.io/docs/concepts/containers/images/#updating-images",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT013",
+										"index": 14,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "3.6"
+							}
+						},
+						{
+							"id": "8b36775e-183d-4d46-b0f7-96a6f34a723f",
+							"name": "Missing AppArmor Profile",
+							"shortDescription": {
+								"text": "Missing AppArmor Profile"
+							},
+							"fullDescription": {
+								"text": "Containers should be configured with an AppArmor profile to enforce fine-grained access control over low-level system resources"
+							},
+							"defaultConfiguration": {
+								"level": "note"
+							},
+							"helpUri": "https://kubernetes.io/docs/tutorials/clusters/apparmor/",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT001",
+										"index": 7,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "3.3"
+							}
+						},
+						{
+							"id": "268ca686-7fb7-4ae9-b129-955a2a89064e",
+							"name": "No Drop Capabilities for Containers",
+							"shortDescription": {
+								"text": "No Drop Capabilities for Containers"
+							},
+							"fullDescription": {
+								"text": "Sees if Kubernetes Drop Capabilities exists to ensure containers security context"
+							},
+							"defaultConfiguration": {
+								"level": "note"
+							},
+							"helpUri": "https://kubernetes.io/docs/concepts/workloads/pods/init-containers/",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT004",
+										"index": 8,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "3.6"
+							}
+						},
+						{
+							"id": "4a20ebac-1060-4c81-95d1-1f7f620e983b",
+							"name": "Pod or Container Without LimitRange",
+							"shortDescription": {
+								"text": "Pod or Container Without LimitRange"
+							},
+							"fullDescription": {
+								"text": "Each namespace should have a LimitRange policy associated to ensure that resource allocations of Pods, Containers and PersistentVolumeClaims do not exceed the defined boundaries"
+							},
+							"defaultConfiguration": {
+								"level": "note"
+							},
+							"helpUri": "https://kubernetes.io/docs/concepts/policy/limit-range/",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT007",
+										"index": 10,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "2.8"
+							}
+						},
+						{
+							"id": "48a5beba-e4c0-4584-a2aa-e6894e4cf424",
+							"name": "Pod or Container Without ResourceQuota",
+							"shortDescription": {
+								"text": "Pod or Container Without ResourceQuota"
+							},
+							"fullDescription": {
+								"text": "Each namespace should have a ResourceQuota policy associated to limit the total amount of resources Pods, Containers and PersistentVolumeClaims can consume"
+							},
+							"defaultConfiguration": {
+								"level": "note"
+							},
+							"helpUri": "https://kubernetes.io/docs/concepts/policy/resource-quotas/",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT007",
+										"index": 10,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "2.8"
+							}
+						},
+						{
+							"id": "a9c2f49d-0671-4fc9-9ece-f4e261e128d0",
+							"name": "Root Container Not Mounted Read-only",
+							"shortDescription": {
+								"text": "Root Container Not Mounted Read-only"
+							},
+							"fullDescription": {
+								"text": "Check if the root container filesystem is not being mounted as read-only."
+							},
+							"defaultConfiguration": {
+								"level": "note"
+							},
+							"helpUri": "https://kubernetes.io/docs/tasks/configure-pod-container/security-context/",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT005",
+										"index": 9,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "3.6"
+							}
+						},
+						{
+							"id": "6d3dead4-c6b2-4db7-81bd-3a83eae8f255",
+							"name": "Tags Not Copied to RDS Cluster Snapshot",
+							"shortDescription": {
+								"text": "Tags Not Copied to RDS Cluster Snapshot"
+							},
+							"fullDescription": {
+								"text": "Tags of the RDS Cluster should be copied to the respective snapshots to ensure that snapshots retain important metadata for identification, cost allocation, and resource management"
+							},
+							"defaultConfiguration": {
+								"level": "note"
+							},
+							"helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/rds_cluster#copy_tags_to_snapshot",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT003",
+										"index": 15,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "1.0"
+							}
+						},
+						{
+							"id": "7384dfb2-fcd1-4fbf-91cd-6c44c318c33c",
+							"name": "APT-GET Not Avoiding Additional Packages",
+							"shortDescription": {
+								"text": "APT-GET Not Avoiding Additional Packages"
+							},
+							"fullDescription": {
+								"text": "Check if any apt-get installs don't use '--no-install-recommends' flag to avoid installing additional packages."
+							},
+							"defaultConfiguration": {
+								"level": "none"
+							},
+							"helpUri": "https://docs.docker.com/engine/reference/builder/#run",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT013",
+										"index": 14,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "0.0"
+							}
+						},
+						{
+							"id": "df746b39-6564-4fed-bf85-e9c44382303c",
+							"name": "Apt Get Install Lists Were Not Deleted",
+							"shortDescription": {
+								"text": "Apt Get Install Lists Were Not Deleted"
+							},
+							"fullDescription": {
+								"text": "After using apt-get install, it is needed to delete apt-get lists"
+							},
+							"defaultConfiguration": {
+								"level": "none"
+							},
+							"helpUri": "https://docs.docker.com/develop/develop-images/dockerfile_best-practices/",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT013",
+										"index": 14,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "0.0"
+							}
+						},
+						{
+							"id": "e84eaf4d-2f45-47b2-abe8-e581b06deb66",
+							"name": "Ensure Administrative Boundaries Between Resources",
+							"shortDescription": {
+								"text": "Ensure Administrative Boundaries Between Resources"
+							},
+							"fullDescription": {
+								"text": "As a best practice, ensure that is made the correct use of namespaces to adequately administer your resources. Kubernetes Authorization plugins can also be used to create policies that segregate user access to namespaces."
+							},
+							"defaultConfiguration": {
+								"level": "none"
+							},
+							"helpUri": "https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT001",
+										"index": 7,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "0.0"
+							}
+						},
+						{
+							"id": "ade74944-a674-4e00-859e-c6eab5bde441",
+							"name": "Liveness Probe Is Not Defined",
+							"shortDescription": {
+								"text": "Liveness Probe Is Not Defined"
+							},
+							"fullDescription": {
+								"text": "In case of an unresponsive container, a Liveness Probe can help your application become more available since it restarts the container. However, it can lead to cascading failures. Define one if you really need it"
+							},
+							"defaultConfiguration": {
+								"level": "none"
+							},
+							"helpUri": "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#when-should-you-use-a-liveness-probe",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT002",
+										"index": 11,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "0.0"
+							}
+						},
+						{
+							"id": "e38a8e0a-b88b-4902-b3fe-b0fcb17d5c10",
+							"name": "Resource Not Using Tags",
+							"shortDescription": {
+								"text": "Resource Not Using Tags"
+							},
+							"fullDescription": {
+								"text": "AWS services resource tags are an essential part of managing components. As a best practice, the field 'tags' should have additional tags defined other than 'Name'"
+							},
+							"defaultConfiguration": {
+								"level": "none"
+							},
+							"helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/guides/resource-tagging",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT004",
+										"index": 8,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "0.0"
+							}
+						},
+						{
+							"id": "4849211b-ac39-479e-ae78-5694d506cb24",
+							"name": "Security Group Not Used",
+							"shortDescription": {
+								"text": "Security Group Not Used"
+							},
+							"fullDescription": {
+								"text": "Security group must be used or not declared"
+							},
+							"defaultConfiguration": {
+								"level": "none"
+							},
+							"helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/security_group",
+							"relationships": [
+								{
+									"target": {
+										"id": "CAT001",
+										"index": 7,
+										"toolComponent": {
+											"name": "Categories",
+											"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+										}
+									}
+								}
+							],
+							"properties": {
+								"riskScore": "0.0"
+							}
+						}
+					]
+				}
+			},
+			"results": [
+				{
+					"ruleId": "35113e6f-2c6b-414d-beec-7a9482d3b2d1",
+					"ruleIndex": 0,
+					"kind": "fail",
+					"message": {
+						"text": "'publicly_accessible' is set to true",
+						"properties": {
+							"platform": "Terraform",
+							"riskScore": "8.7"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/main.tf"
+								},
+								"region": {
+									"startLine": 35
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "dd29336b-fe57-445b-a26e-e6aa867ae609",
+					"ruleIndex": 1,
+					"kind": "fail",
+					"message": {
+						"text": "metadata.name={{portail}}.spec.template.spec.containers.name={{portail}}.securityContext.privileged is true",
+						"properties": {
+							"platform": "Kubernetes",
+							"riskScore": "7.7"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/deploiement.yaml"
+								},
+								"region": {
+									"startLine": 21
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "08bd0760-8752-44e1-9779-7bb369b2b4e4",
+					"ruleIndex": 2,
+					"kind": "fail",
+					"message": {
+						"text": "'storage_encrypted' is set to false",
+						"properties": {
+							"platform": "Terraform",
+							"riskScore": "7.1"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/main.tf"
+								},
+								"region": {
+									"startLine": 34
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+					"ruleIndex": 3,
+					"kind": "fail",
+					"message": {
+						"text": "The 'Dockerfile' does not contain any 'USER' instruction",
+						"properties": {
+							"platform": "Dockerfile",
+							"riskScore": "7.7"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/Dockerfile"
+								},
+								"region": {
+									"startLine": 2
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "5572cc5e-1e4c-4113-92a6-7a8a3bd25e6d",
+					"ruleIndex": 4,
+					"kind": "fail",
+					"message": {
+						"text": "metadata.name={{portail}}.spec.template.spec.containers.name={{portail}}.securityContext.allowPrivilegeEscalation is undefined",
+						"properties": {
+							"platform": "Kubernetes",
+							"riskScore": "7.7"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/deploiement.yaml"
+								},
+								"region": {
+									"startLine": 20
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "381c3f2a-ef6f-4eff-99f7-b169cda3422c",
+					"ruleIndex": 5,
+					"kind": "fail",
+					"message": {
+						"text": "SSH (TCP:22) is allowed",
+						"properties": {
+							"platform": "Terraform",
+							"riskScore": "7.7"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/main.tf"
+								},
+								"region": {
+									"startLine": 20
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "4728cd65-a20c-49da-8b31-9c08b423e4db",
+					"ruleIndex": 6,
+					"kind": "fail",
+					"message": {
+						"text": "aws_security_group[administration].ingress.cidr_blocks contains '0.0.0.0/0'",
+						"properties": {
+							"platform": "Terraform",
+							"riskScore": "7.2"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/main.tf"
+								},
+								"region": {
+									"startLine": 25
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "965a08d7-ef86-4f14-8792-4a3b2098937e",
+					"ruleIndex": 7,
+					"kind": "fail",
+					"message": {
+						"text": "Package 'curl' does not have version defined",
+						"properties": {
+							"platform": "Dockerfile",
+							"riskScore": "5.7"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/Dockerfile"
+								},
+								"region": {
+									"startLine": 3
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "cf34805e-3872-4c08-bf92-6ff7bb0cfadb",
+					"ruleIndex": 8,
+					"kind": "fail",
+					"message": {
+						"text": "metadata.name={{portail}}.spec.template.spec.containers.name={{portail}}.securityContext.runAsUser is 0 and 'runAsNonRoot' is false",
+						"properties": {
+							"platform": "Kubernetes",
+							"riskScore": "5.8"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/deploiement.yaml"
+								},
+								"region": {
+									"startLine": 18
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "02323c00-cdc3-4fdc-a310-4f2b3e7a1660",
+					"ruleIndex": 9,
+					"kind": "fail",
+					"message": {
+						"text": "metadata.name={{portail}}.spec.template.spec.containers.name={{portail}}.securityContext.runAsUser is undefined",
+						"properties": {
+							"platform": "Kubernetes",
+							"riskScore": "4.9"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/deploiement.yaml"
+								},
+								"region": {
+									"startLine": 18
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "88fd05e0-ac0e-43d2-ba6d-fc0ba60ae1a6",
+					"ruleIndex": 10,
+					"kind": "fail",
+					"message": {
+						"text": "'iam_database_authentication_enabled' is undefined or null",
+						"properties": {
+							"platform": "Terraform",
+							"riskScore": "5.9"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/main.tf"
+								},
+								"region": {
+									"startLine": 29
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "f45ea400-6bbe-4501-9fc7-1c3d75c32067",
+					"ruleIndex": 11,
+					"kind": "fail",
+					"message": {
+						"text": "FROM debian:latest'",
+						"properties": {
+							"platform": "Dockerfile",
+							"riskScore": "5.1"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/Dockerfile"
+								},
+								"region": {
+									"startLine": 2
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "b14d1bc4-a208-45db-92f0-e21f8e2588e9",
+					"ruleIndex": 12,
+					"kind": "fail",
+					"message": {
+						"text": "metadata.name={{portail}}.spec.template.spec.containers.name={{portail}}.resources.limits.memory is undefined",
+						"properties": {
+							"platform": "Kubernetes",
+							"riskScore": "5.5"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/deploiement.yaml"
+								},
+								"region": {
+									"startLine": 18
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "229588ef-8fde-40c8-8756-f4f2b5825ded",
+					"ruleIndex": 13,
+					"kind": "fail",
+					"message": {
+						"text": "metadata.name={{portail}}.spec.template.spec.containers.name={{portail}}.resources.requests.memory is undefined",
+						"properties": {
+							"platform": "Kubernetes",
+							"riskScore": "5.5"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/deploiement.yaml"
+								},
+								"region": {
+									"startLine": 18
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "dbbc6705-d541-43b0-b166-dd4be8208b54",
+					"ruleIndex": 14,
+					"kind": "fail",
+					"message": {
+						"text": "metadata.name={{portail}}.spec.template.spec.containers.name={{portail}}.securityContext.capabilities.drop is undefined",
+						"properties": {
+							"platform": "Kubernetes",
+							"riskScore": "6.2"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/deploiement.yaml"
+								},
+								"region": {
+									"startLine": 20
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "1dc73fb4-5b51-430c-8c5f-25dcf9090b02",
+					"ruleIndex": 15,
+					"kind": "fail",
+					"message": {
+						"text": "'backup_retention_period' is not defined",
+						"properties": {
+							"platform": "Terraform",
+							"riskScore": "5.4"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/main.tf"
+								},
+								"region": {
+									"startLine": 29
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "8d7f7b8c-6c7c-40f8-baa6-62006c6c7b56",
+					"ruleIndex": 16,
+					"kind": "fail",
+					"message": {
+						"text": "'enabled_cloudwatch_logs_exports' is undefined",
+						"properties": {
+							"platform": "Terraform",
+							"riskScore": "5.1"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/main.tf"
+								},
+								"region": {
+									"startLine": 29
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "a659f3b5-9bf0-438a-bd9a-7d3a6427f1e3",
+					"ruleIndex": 17,
+					"kind": "fail",
+					"message": {
+						"text": "metadata.name={{portail}}.spec.template.spec.containers.name={{portail}}.readinessProbe is undefined",
+						"properties": {
+							"platform": "Kubernetes",
+							"riskScore": "5.1"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/deploiement.yaml"
+								},
+								"region": {
+									"startLine": 18
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "d0cc8694-fcad-43ff-ac86-32331d7e867f",
+					"ruleIndex": 18,
+					"kind": "fail",
+					"message": {
+						"text": "'block_public_acls' is equal 'false'",
+						"properties": {
+							"platform": "Terraform",
+							"riskScore": "6.2"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/main.tf"
+								},
+								"region": {
+									"startLine": 10
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "1a4bc881-9f69-4d44-8c9a-d37d08f54c50",
+					"ruleIndex": 19,
+					"kind": "fail",
+					"message": {
+						"text": "'aws_s3_bucket_public_access_block[archives_rh].block_public_policy' is defined to false",
+						"properties": {
+							"platform": "Terraform",
+							"riskScore": "7.2"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/main.tf"
+								},
+								"region": {
+									"startLine": 11
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "f861041c-8c9f-4156-acfc-5e6e524f5884",
+					"ruleIndex": 20,
+					"kind": "fail",
+					"message": {
+						"text": "'logging' is undefined or null",
+						"properties": {
+							"platform": "Terraform",
+							"riskScore": "5.1"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/main.tf"
+								},
+								"region": {
+									"startLine": 4
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "4fa66806-0dd9-4f8d-9480-3174d39c7c91",
+					"ruleIndex": 21,
+					"kind": "fail",
+					"message": {
+						"text": "'ignore_public_acls' is equal 'false'",
+						"properties": {
+							"platform": "Terraform",
+							"riskScore": "6.2"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/main.tf"
+								},
+								"region": {
+									"startLine": 12
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "568a4d22-3517-44a6-a7ad-6a7eed88722c",
+					"ruleIndex": 22,
+					"kind": "fail",
+					"message": {
+						"text": "'versioning' is undefined or null",
+						"properties": {
+							"platform": "Terraform",
+							"riskScore": "5.7"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/main.tf"
+								},
+								"region": {
+									"startLine": 4
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "f377b83e-bd07-4f48-a591-60c82b14a78b",
+					"ruleIndex": 23,
+					"kind": "fail",
+					"message": {
+						"text": "metadata.name={{portail}}.spec.template.spec.containers.name={{portail}}.securityContext.seccompProfile.type is undefined",
+						"properties": {
+							"platform": "Kubernetes",
+							"riskScore": "6.8"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/deploiement.yaml"
+								},
+								"region": {
+									"startLine": 20
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "65905cec-d691-4320-b320-2000436cb696",
+					"ruleIndex": 24,
+					"kind": "fail",
+					"message": {
+						"text": "aws_security_group[administration].ingress 'SSH' (Port:22) is open",
+						"properties": {
+							"platform": "Terraform",
+							"riskScore": "5.2"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/main.tf"
+								},
+								"region": {
+									"startLine": 20
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "48471392-d4d0-47c0-b135-cdec95eb3eef",
+					"ruleIndex": 25,
+					"kind": "fail",
+					"message": {
+						"text": "metadata.name={{portail}}.spec.template.spec.automountServiceAccountToken is undefined",
+						"properties": {
+							"platform": "Kubernetes",
+							"riskScore": "6.8"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/deploiement.yaml"
+								},
+								"region": {
+									"startLine": 16
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "4ac0e2b7-d2d2-4af7-8799-e8de6721ccda",
+					"ruleIndex": 26,
+					"kind": "fail",
+					"message": {
+						"text": "spec.template.spec.containers.name=portail doesn't have resources defined",
+						"properties": {
+							"platform": "Kubernetes",
+							"riskScore": "2.9"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/deploiement.yaml"
+								},
+								"region": {
+									"startLine": 18
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "ca469dd4-c736-448f-8ac1-30a642705e0a",
+					"ruleIndex": 27,
+					"kind": "fail",
+					"message": {
+						"text": "spec.template.spec.containers.name=portail doesn't have resources defined",
+						"properties": {
+							"platform": "Kubernetes",
+							"riskScore": "2.9"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/deploiement.yaml"
+								},
+								"region": {
+									"startLine": 18
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "4b410d24-1cbe-4430-a632-62c9a931cf1c",
+					"ruleIndex": 28,
+					"kind": "fail",
+					"message": {
+						"text": "'ADD' https://downloads.example/outil.tar.gz",
+						"properties": {
+							"platform": "Dockerfile",
+							"riskScore": "2.8"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/Dockerfile"
+								},
+								"region": {
+									"startLine": 4
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "5907595b-5b6d-4142-b173-dbb0e73fbff8",
+					"ruleIndex": 29,
+					"kind": "fail",
+					"message": {
+						"text": "'EXPOSE' contains the port 22 ",
+						"properties": {
+							"platform": "Dockerfile",
+							"riskScore": "2.9"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/Dockerfile"
+								},
+								"region": {
+									"startLine": 5
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "b03a748a-542d-44f4-bb86-9199ab4fd2d5",
+					"ruleIndex": 30,
+					"kind": "fail",
+					"message": {
+						"text": "Dockerfile doesn't contain instruction 'HEALTHCHECK'",
+						"properties": {
+							"platform": "Dockerfile",
+							"riskScore": "3.6"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/Dockerfile"
+								},
+								"region": {
+									"startLine": 2
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "e592a0c5-5bdb-414c-9066-5dba7cdea370",
+					"ruleIndex": 31,
+					"kind": "fail",
+					"message": {
+						"text": "'aws_accessanalyzer_analyzer' is undefined",
+						"properties": {
+							"platform": "Terraform",
+							"riskScore": "3.5"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/main.tf"
+								},
+								"region": {
+									"startLine": 4
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "7c81d34c-8e5a-402b-9798-9f442630e678",
+					"ruleIndex": 32,
+					"kind": "fail",
+					"message": {
+						"text": "metadata.name={{portail}}.spec.template.spec.containers.name={{portail}}.image does not include an image digest",
+						"properties": {
+							"platform": "Kubernetes",
+							"riskScore": "4.1"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/deploiement.yaml"
+								},
+								"region": {
+									"startLine": 19
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "583053b7-e632-46f0-b989-f81ff8045385",
+					"ruleIndex": 33,
+					"kind": "fail",
+					"message": {
+						"text": "metadata.name={{portail}}.spec.template.spec.containers.name={{portail}}.image tag is not provided or latest",
+						"properties": {
+							"platform": "Kubernetes",
+							"riskScore": "3.6"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/deploiement.yaml"
+								},
+								"region": {
+									"startLine": 19
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "8b36775e-183d-4d46-b0f7-96a6f34a723f",
+					"ruleIndex": 34,
+					"kind": "fail",
+					"message": {
+						"text": "metadata.name={{portail}}.spec.template.metadata.annotations does not specify an AppArmor profile for container {{portail}}",
+						"properties": {
+							"platform": "Kubernetes",
+							"riskScore": "3.3"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/deploiement.yaml"
+								},
+								"region": {
+									"startLine": 13
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "268ca686-7fb7-4ae9-b129-955a2a89064e",
+					"ruleIndex": 35,
+					"kind": "fail",
+					"message": {
+						"text": "metadata.name={{portail}}.spec.containers.name={{portail}}.securityContext.capabilities is undefined",
+						"properties": {
+							"platform": "Kubernetes",
+							"riskScore": "3.6"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/deploiement.yaml"
+								},
+								"region": {
+									"startLine": 20
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "4a20ebac-1060-4c81-95d1-1f7f620e983b",
+					"ruleIndex": 36,
+					"kind": "fail",
+					"message": {
+						"text": "metadata.name={{portail}} does not have a 'LimitRange' policy associated",
+						"properties": {
+							"platform": "Kubernetes",
+							"riskScore": "2.8"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/deploiement.yaml"
+								},
+								"region": {
+									"startLine": 6
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "48a5beba-e4c0-4584-a2aa-e6894e4cf424",
+					"ruleIndex": 37,
+					"kind": "fail",
+					"message": {
+						"text": "metadata.name={{portail}} does not have a 'ResourceQuota' policy associated",
+						"properties": {
+							"platform": "Kubernetes",
+							"riskScore": "2.8"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/deploiement.yaml"
+								},
+								"region": {
+									"startLine": 6
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "a9c2f49d-0671-4fc9-9ece-f4e261e128d0",
+					"ruleIndex": 38,
+					"kind": "fail",
+					"message": {
+						"text": "metadata.name={{portail}}.spec.template.spec.containers.name={{portail}}.securityContext.readOnlyRootFilesystem is undefined",
+						"properties": {
+							"platform": "Kubernetes",
+							"riskScore": "3.6"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/deploiement.yaml"
+								},
+								"region": {
+									"startLine": 20
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "6d3dead4-c6b2-4db7-81bd-3a83eae8f255",
+					"ruleIndex": 39,
+					"kind": "fail",
+					"message": {
+						"text": "'aws_db_instance[portail].copy_tags_to_snapshot' is not defined",
+						"properties": {
+							"platform": "Terraform",
+							"riskScore": "1.0"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/main.tf"
+								},
+								"region": {
+									"startLine": 29
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "7384dfb2-fcd1-4fbf-91cd-6c44c318c33c",
+					"ruleIndex": 40,
+					"kind": "informational",
+					"message": {
+						"text": "'RUN apt-get update \u0026\u0026 apt-get install -y curl' does not use '--no-install-recommends' flag to avoid installing additional packages",
+						"properties": {
+							"platform": "Dockerfile",
+							"riskScore": "0.0"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/Dockerfile"
+								},
+								"region": {
+									"startLine": 3
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "df746b39-6564-4fed-bf85-e9c44382303c",
+					"ruleIndex": 41,
+					"kind": "informational",
+					"message": {
+						"text": "After using apt-get install, the apt-get lists were not deleted",
+						"properties": {
+							"platform": "Dockerfile",
+							"riskScore": "0.0"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/Dockerfile"
+								},
+								"region": {
+									"startLine": 3
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "e84eaf4d-2f45-47b2-abe8-e581b06deb66",
+					"ruleIndex": 42,
+					"kind": "informational",
+					"message": {
+						"text": "namespaces in use: demo",
+						"properties": {
+							"platform": "Kubernetes",
+							"riskScore": "0.0"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/deploiement.yaml"
+								},
+								"region": {
+									"startLine": 6
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "ade74944-a674-4e00-859e-c6eab5bde441",
+					"ruleIndex": 43,
+					"kind": "informational",
+					"message": {
+						"text": "metadata.name={{portail}}.spec.containers.name={{portail}}.livenessProbe is undefined",
+						"properties": {
+							"platform": "Kubernetes",
+							"riskScore": "0.0"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/deploiement.yaml"
+								},
+								"region": {
+									"startLine": 18
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "e38a8e0a-b88b-4902-b3fe-b0fcb17d5c10",
+					"ruleIndex": 44,
+					"kind": "informational",
+					"message": {
+						"text": "aws_db_instance[{{portail}}].tags is undefined or null",
+						"properties": {
+							"platform": "Terraform",
+							"riskScore": "0.0"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/main.tf"
+								},
+								"region": {
+									"startLine": 29
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "e38a8e0a-b88b-4902-b3fe-b0fcb17d5c10",
+					"ruleIndex": 44,
+					"kind": "informational",
+					"message": {
+						"text": "aws_security_group[{{administration}}].tags is undefined or null",
+						"properties": {
+							"platform": "Terraform",
+							"riskScore": "0.0"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/main.tf"
+								},
+								"region": {
+									"startLine": 16
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "e38a8e0a-b88b-4902-b3fe-b0fcb17d5c10",
+					"ruleIndex": 44,
+					"kind": "informational",
+					"message": {
+						"text": "aws_s3_bucket[{{archives_rh}}].tags is undefined or null",
+						"properties": {
+							"platform": "Terraform",
+							"riskScore": "0.0"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/main.tf"
+								},
+								"region": {
+									"startLine": 4
+								}
+							}
+						}
+					]
+				},
+				{
+					"ruleId": "4849211b-ac39-479e-ae78-5694d506cb24",
+					"ruleIndex": 45,
+					"kind": "informational",
+					"message": {
+						"text": "'aws_security_group[administration]' is not used",
+						"properties": {
+							"platform": "Terraform",
+							"riskScore": "0.0"
+						}
+					},
+					"locations": [
+						{
+							"physicalLocation": {
+								"artifactLocation": {
+									"uri": "cible/main.tf"
+								},
+								"region": {
+									"startLine": 16
+								}
+							}
+						}
+					]
+				}
+			],
+			"taxonomies": [
+				{
+					"guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f",
+					"name": "Categories",
+					"fullDescription": {
+						"text": "This taxonomy contains the types an issue can assume"
+					},
+					"shortDescription": {
+						"text": "Vulnerabilities categories"
+					},
+					"taxa": [
+						{
+							"name": "Undefined Category",
+							"id": "CAT000",
+							"shortDescription": {
+								"text": "Category is not defined"
+							},
+							"fullDescription": {
+								"text": "Category is not defined"
+							}
+						},
+						{
+							"name": "Insecure Defaults",
+							"id": "CAT008",
+							"shortDescription": {
+								"text": "Configurations that are insecure by default"
+							},
+							"fullDescription": {
+								"text": "Configurations that are insecure by default"
+							}
+						},
+						{
+							"name": "Networking and Firewall",
+							"id": "CAT009",
+							"shortDescription": {
+								"text": "Network port exposure and firewall configuration"
+							},
+							"fullDescription": {
+								"text": "Network port exposure and firewall configuration"
+							}
+						},
+						{
+							"name": "Observability",
+							"id": "CAT010",
+							"shortDescription": {
+								"text": "Logging and Monitoring"
+							},
+							"fullDescription": {
+								"text": "Logging and Monitoring"
+							}
+						},
+						{
+							"name": "Resource Management",
+							"id": "CAT011",
+							"shortDescription": {
+								"text": "Resource and privilege limit configuration"
+							},
+							"fullDescription": {
+								"text": "Resource and privilege limit configuration"
+							}
+						},
+						{
+							"name": "Structure and Semantics",
+							"id": "CAT014",
+							"shortDescription": {
+								"text": "Malformed document structure or inadequate semantics"
+							},
+							"fullDescription": {
+								"text": "Malformed document structure or inadequate semantics"
+							}
+						},
+						{
+							"name": "Bill Of Materials",
+							"id": "CAT015",
+							"shortDescription": {
+								"text": "List of resources provisioned"
+							},
+							"fullDescription": {
+								"text": "List of resources provisioned"
+							}
+						},
+						{
+							"name": "Access Control",
+							"id": "CAT001",
+							"shortDescription": {
+								"text": "Service permission and identity management"
+							},
+							"fullDescription": {
+								"text": "Service permission and identity management"
+							}
+						},
+						{
+							"name": "Best Practices",
+							"id": "CAT004",
+							"shortDescription": {
+								"text": "Metadata management"
+							},
+							"fullDescription": {
+								"text": "Metadata management"
+							}
+						},
+						{
+							"name": "Build Process",
+							"id": "CAT005",
+							"shortDescription": {
+								"text": "Insecure configurations when building/deploying"
+							},
+							"fullDescription": {
+								"text": "Insecure configurations when building/deploying"
+							}
+						},
+						{
+							"name": "Insecure Configurations",
+							"id": "CAT007",
+							"shortDescription": {
+								"text": "Configurations which expose the application unnecessarily"
+							},
+							"fullDescription": {
+								"text": "Configurations which expose the application unnecessarily"
+							}
+						},
+						{
+							"name": "Availability",
+							"id": "CAT002",
+							"shortDescription": {
+								"text": "Reliability and Scalability"
+							},
+							"fullDescription": {
+								"text": "Reliability and Scalability"
+							}
+						},
+						{
+							"name": "Encryption",
+							"id": "CAT006",
+							"shortDescription": {
+								"text": "Data Security and Encryption configuration"
+							},
+							"fullDescription": {
+								"text": "Data Security and Encryption configuration"
+							}
+						},
+						{
+							"name": "Secret Management",
+							"id": "CAT012",
+							"shortDescription": {
+								"text": "Secret and Key management"
+							},
+							"fullDescription": {
+								"text": "Secret and Key management"
+							}
+						},
+						{
+							"name": "Supply-Chain",
+							"id": "CAT013",
+							"shortDescription": {
+								"text": "Dependency version management"
+							},
+							"fullDescription": {
+								"text": "Dependency version management"
+							}
+						},
+						{
+							"name": "Backup",
+							"id": "CAT003",
+							"shortDescription": {
+								"text": "Survivability and Recovery"
+							},
+							"fullDescription": {
+								"text": "Survivability and Recovery"
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

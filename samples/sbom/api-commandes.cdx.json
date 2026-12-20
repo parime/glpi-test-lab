@@ -1,0 +1,119 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:088ce713-07b5-4497-bf7f-21be7ec8e44d",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-20T20:13:11+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "manufacturer": {
+            "name": "Aqua Security Software Ltd."
+          },
+          "group": "aquasecurity",
+          "name": "trivy",
+          "version": "0.76.1"
+        }
+      ]
+    },
+    "component": {
+      "bom-ref": "49afa0e0-9457-4c45-b821-ae286a53745e",
+      "type": "application",
+      "name": "api-commandes",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:SchemaVersion",
+          "value": "2"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "ed6b867f-928e-447c-ae71-ab0fc6f4fae0",
+      "type": "application",
+      "name": "requirements.txt",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:Class",
+          "value": "lang-pkgs"
+        },
+        {
+          "name": "aquasecurity:trivy:Type",
+          "value": "pip"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/django@3.2.0",
+      "type": "library",
+      "name": "Django",
+      "version": "3.2.0",
+      "purl": "pkg:pypi/django@3.2.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pip"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/pyyaml@5.3",
+      "type": "library",
+      "name": "PyYAML",
+      "version": "5.3",
+      "purl": "pkg:pypi/pyyaml@5.3",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pip"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/requests@2.25.0",
+      "type": "library",
+      "name": "requests",
+      "version": "2.25.0",
+      "purl": "pkg:pypi/requests@2.25.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pip"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "49afa0e0-9457-4c45-b821-ae286a53745e",
+      "dependsOn": [
+        "ed6b867f-928e-447c-ae71-ab0fc6f4fae0"
+      ]
+    },
+    {
+      "ref": "ed6b867f-928e-447c-ae71-ab0fc6f4fae0",
+      "dependsOn": [
+        "pkg:pypi/django@3.2.0",
+        "pkg:pypi/pyyaml@5.3",
+        "pkg:pypi/requests@2.25.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/django@3.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pyyaml@5.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/requests@2.25.0",
+      "dependsOn": []
+    }
+  ],
+  "vulnerabilities": []
+}

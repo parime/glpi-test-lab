@@ -1,0 +1,23 @@
+# Cible d'analyse fictive : volontairement mal configurée pour produire des constats.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: portail
+  namespace: demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: portail
+  template:
+    metadata:
+      labels:
+        app: portail
+    spec:
+      containers:
+        - name: portail
+          image: registry.example/demo/portail:latest
+          securityContext:
+            privileged: true
+          ports:
+            - containerPort: 8080
