@@ -17,11 +17,46 @@ l'importer pas à pas.
 | [vex/](vex/) | OpenVEX 0.2.0, CycloneDX VEX | GRC, application > SBOM et VEX > Importer un document VEX | vexctl ; exemple CycloneDX (CC0) |
 | [scanners/](scanners/) | Nessus `.nessus` v2, Qualys VM XML | GRC, Parc > Sécurité du parc > Rapports des scanners | Tests de DefectDojo (BSD-3-Clause), hôtes remplacés par des adresses de documentation |
 | [oscal/](oscal/) | OSCAL 1.2.3 catalogue et profil | GRC, Configuration > Référentiels (catalogue OSCAL, profil OSCAL) | NIST, usnistgov/oscal-content (domaine public, CC0) |
-| [finops/](finops/) | FOCUS 1.0 CSV | FinOps, Gestion > FinOps > Import (pas encore pris en charge, parime/glpi-finops#105) | FinOps Foundation (CC BY 4.0), données anonymisées par l'éditeur |
+| [finops/](finops/) | FOCUS 1.0 CSV | FinOps, Gestion > FinOps > Import (FOCUS reconnu depuis parime/glpi-finops#105) | FinOps Foundation (CC BY 4.0), données anonymisées par l'éditeur |
 
 Chaque fichier a été lu sans erreur par le lecteur correspondant du plugin (nombres de constats,
 de composants et de déclarations dans les README).
 
-Lots suivants (issue #11) : Trivy et Grype pour Docker Inventory ; audits AD (PingCastle, Purple
-Knight, BloodHound), conformité (OpenSCAP, Lynis), Greenbone, pfSense, Prowler, GoPhish,
-journalisation, Jira sur les VM du labo ; script d'import automatique dans une instance de test.
+## Tout importer dans une instance de test
+
+[importer.sh](importer.sh) importe tous ces fichiers dans une instance GLPI **de test**, par le
+code d'import des plugins ([importer.php](importer.php), lancé dans le conteneur par la console
+PHP, sans aucun SQL écrit à la main), puis affiche un bilan : fichier, import, nombre d'éléments,
+état (`OK`, `ÉCHEC`, `IGNORÉ`).
+
+```bash
+eval "$(sh ../glpi-test-env/tools/grc-lock.sh take-any)"   # prend une instance libre, pose G12
+samples/importer.sh importer          # importe tout dans $G12 et affiche le bilan
+samples/importer.sh nettoyer          # supprime tout ce que l'import a créé
+sh ../glpi-test-env/tools/grc-lock.sh release                # rend l'instance
+```
+
+Le conteneur peut aussi être donné en second argument (`samples/importer.sh importer g12d`).
+
+- **Où** : tout est créé dans une entité dédiée, « Labo : fichiers d'exemple » (sous-entité de la
+  racine), avec des noms qui commencent par « Labo samples : » : une application par produit
+  (SBOM, VEX) ou par rapport IaC, les imports de scanners et de coûts dans cette entité, le
+  référentiel OSCAL « Labo samples : NIST SP 800-53 LOW ».
+- **Ce qui est importé** : rapports IaC (si la version de GRC a cet import, sinon `IGNORÉ`),
+  SBOM et VEX, rapports Nessus et Qualys, catalogue OSCAL puis son profil, échantillon FOCUS dans
+  FinOps (si le plugin est actif et reconnaît FOCUS).
+- **Relancer** l'import est sans danger : les rapports déjà importés sont reconnus, les lignes de
+  coûts connues ne sont pas recréées.
+- **Nettoyage** : par les API de GLPI et des plugins (suppression des imports de scanners, des
+  résultats IaC, des SBOM et déclarations VEX, des applications, des imports de coûts et des
+  ressources FinOps de l'entité, du référentiel OSCAL du labo), puis suppression de l'entité. Le
+  journal d'audit de GRC garde la trace des imports et des suppressions.
+- Le script ne lit aucun secret : il copie `samples/` dans le conteneur (`/tmp/labo-samples`,
+  supprimé à la fin) et ouvre une session GLPI avec le compte `glpi` de l'instance de test.
+- Code de sortie : 0 sans échec, 1 si un import a échoué, 2 en cas d'erreur d'usage.
+
+## Lots suivants
+
+Issue #11 : Trivy et Grype pour Docker Inventory ; formats à produire sur les VM du labo (audits AD
+PingCastle, Purple Knight, BloodHound ; OpenSCAP, Lynis ; Greenbone ; pfSense ; Prowler ; GoPhish ;
+journalisation ; Jira).
