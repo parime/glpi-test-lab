@@ -10,7 +10,7 @@ here=$(cd "$(dirname "$0")" && pwd)
 
 for f in NIST_SP-800-53_rev5_LOW-baseline-resolved-profile_catalog-min.json \
   NIST_SP-800-53_rev5_LOW-baseline_profile.json; do
-  curl -fsSL -o "$here/$f" "$base/$f"
+  curl --proto '=https' --tlsv1.2 -fsSL -o "$here/$f" "$base/$f"
 done
 
 ls -l "$here"/NIST_*.json

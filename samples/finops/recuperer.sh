@@ -7,7 +7,7 @@ set -euo pipefail
 FOCUS_COMMIT=adbdd17a132984d6e8583c149c236d2199c3f5bc
 here=$(cd "$(dirname "$0")" && pwd)
 
-curl -fsSL -o "$here/focus-1.0-sample.csv" \
+curl --proto '=https' --tlsv1.2 -fsSL -o "$here/focus-1.0-sample.csv" \
   "https://raw.githubusercontent.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS-Sample-Data/$FOCUS_COMMIT/FOCUS-1.0/focus_sample.csv"
 
 ls -l "$here/focus-1.0-sample.csv"

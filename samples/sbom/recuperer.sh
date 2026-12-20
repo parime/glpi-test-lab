@@ -13,11 +13,11 @@ cdx="https://raw.githubusercontent.com/CycloneDX/bom-examples/$CYCLONEDX_COMMIT"
 spdx="https://raw.githubusercontent.com/spdx/spdx-examples/$SPDX_COMMIT"
 here=$(cd "$(dirname "$0")" && pwd)
 
-curl -fsSL -o "$here/laravel-7.12.0.cdx.json" "$cdx/SBOM/laravel-7.12.0/bom.1.4.json"
-curl -fsSL -o "$here/example-app.cdx.json" "$cdx/VEX/bom.json"
-curl -fsSL -o "$here/../vex/example-app.cdx-vex.json" "$cdx/VEX/vex.json"
-curl -fsSL -o "$here/acme-application.spdx.json" "$spdx/presentations/SBOMS-SPDX-Now-and-Future/ACME-v2.3.spdx.json"
-curl -fsSL -o "$here/hello-server.spdx.json" "$spdx/software/example11/spdx2.3/sbom.spdx.json"
+curl --proto '=https' --tlsv1.2 -fsSL -o "$here/laravel-7.12.0.cdx.json" "$cdx/SBOM/laravel-7.12.0/bom.1.4.json"
+curl --proto '=https' --tlsv1.2 -fsSL -o "$here/example-app.cdx.json" "$cdx/VEX/bom.json"
+curl --proto '=https' --tlsv1.2 -fsSL -o "$here/../vex/example-app.cdx-vex.json" "$cdx/VEX/vex.json"
+curl --proto '=https' --tlsv1.2 -fsSL -o "$here/acme-application.spdx.json" "$spdx/presentations/SBOMS-SPDX-Now-and-Future/ACME-v2.3.spdx.json"
+curl --proto '=https' --tlsv1.2 -fsSL -o "$here/hello-server.spdx.json" "$spdx/software/example11/spdx2.3/sbom.spdx.json"
 
 ls -l "$here"/laravel-7.12.0.cdx.json "$here"/example-app.cdx.json "$here"/acme-application.spdx.json \
   "$here"/hello-server.spdx.json "$here/../vex/example-app.cdx-vex.json"

@@ -10,7 +10,7 @@ base="https://raw.githubusercontent.com/DefectDojo/django-DefectDojo/$DEFECTDOJO
 here=$(cd "$(dirname "$0")" && pwd)
 
 # Nessus (.nessus v2) : analyse du site de démonstration public d'un éditeur.
-curl -fsSL "$base/tenable/nessus/nessus_with_cvssv3.nessus" |
+curl --proto '=https' --tlsv1.2 -fsSL "$base/tenable/nessus/nessus_with_cvssv3.nessus" |
   sed -E \
     -e 's/testphp\.vulnweb\.com/testphp.boutique.example/g' \
     -e 's/ec2-44-228-249-3\.us-west-2\.compute\.amazonaws\.com/ec2-192-0-2-10.compute.example/g' \
@@ -49,7 +49,7 @@ for ip in 64.39.99.3 \
 done
 
 # Qualys VM (XML ASSET_DATA_REPORT) : rapport d'exemple sur le laboratoire de démonstration de l'éditeur.
-curl -fsSL "$base/qualys/Qualys_Sample_Report.xml" |
+curl --proto '=https' --tlsv1.2 -fsSL "$base/qualys/Qualys_Sample_Report.xml" |
   sed -E \
     -e 's/\.s02\.sjc01\.qualys\.com/.demo.example/g' \
     -e 's/\.trn\.qualys\.com/.formation.example/gI' \
