@@ -53,6 +53,11 @@ Le conteneur peut aussi être donné en second argument (`samples/importer.sh im
   journal d'audit de GRC garde la trace des imports et des suppressions.
 - Le script ne lit aucun secret : il copie `samples/` dans le conteneur (`/tmp/labo-samples`,
   supprimé à la fin) et ouvre une session GLPI avec le compte `glpi` de l'instance de test.
+- Durée : quelques minutes par action sur les instances de glpi-test-env (lecture du catalogue
+  OSCAL contrôlé au schéma du NIST, 1 000 lignes de coûts) ; l'avancement s'affiche au fil de l'eau.
+- Essai du 21/12/2026 (GLPI 12, GRC 2.114.0, FinOps 0.8.1) : aucun échec ; IaC `IGNORÉ` (import
+  pas encore publié, parime/glpi-iso27001-management#1670) ; 7 SBOM, 2 VEX, 2 rapports de scanners,
+  catalogue et profil OSCAL (149 mesures), 1 000 lignes FOCUS ; nettoyage complet, entité supprimée.
 - Code de sortie : 0 sans échec, 1 si un import a échoué, 2 en cas d'erreur d'usage.
 
 ## Lots suivants
