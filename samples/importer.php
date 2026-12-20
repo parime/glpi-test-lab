@@ -227,30 +227,38 @@ function importerOscal(string $dossier): void
 
 // ---------------------------------------------------------------- Import de FinOps.
 
+/** Fichiers de coûts, dans l'ordre d'import => issue de glpi-finops qui a apporté leur format. */
+const FICHIERS_FINOPS = [
+    'focus-1.0-sample.csv'              => 'FOCUS, glpi-finops#105',
+    'aws-cur/aws-cur-legacy-sample.csv' => 'AWS CUR, glpi-finops#3',
+    'aws-cur/aws-cur-2.0-sample.csv'    => 'AWS CUR, glpi-finops#3',
+];
+
 function importerFinops(int $entite, string $dossier): void
 {
-    $f = 'focus-1.0-sample.csv';
     $parser = \GlpiPlugin\Finops\Import\CsvCostParser::class;
     $importer = \GlpiPlugin\Finops\Import\CostImporter::class;
-    if (!pluginActif('finops') || !class_exists($parser) || !class_exists($importer)) {
-        noter("finops/$f", 'FinOps, coûts', '-', 'IGNORÉ (plugin FinOps absent ou inactif)');
-        return;
+    foreach (FICHIERS_FINOPS as $f => $format) {
+        if (!pluginActif('finops') || !class_exists($parser) || !class_exists($importer)) {
+            noter("finops/$f", 'FinOps, coûts', '-', 'IGNORÉ (plugin FinOps absent ou inactif)');
+            continue;
+        }
+        $lu = (new $parser())->parseFile("$dossier/finops/$f");
+        if (($lu['fatal'] ?? '') !== '') {
+            $etat = ($lu['fatal'] === 'missing_columns')
+                ? "IGNORÉ (format non reconnu par cette version de FinOps : $format)"
+                : 'ÉCHEC (' . $lu['fatal'] . ')';
+            noter("finops/$f", 'FinOps, coûts', '-', $etat);
+            continue;
+        }
+        $r = (new $importer())->import($lu, $entite, basename($f), (string) ($lu['format'] ?? 'csv'));
+        noter(
+            "finops/$f",
+            'FinOps, coûts (' . ($lu['format'] ?? 'csv') . ')',
+            $r['created'] . ' lignes créées, ' . $r['known'] . ' déjà connues, ' . $r['rejected'] . ' rejetées',
+            $r['import'] > 0 ? 'OK' : 'ÉCHEC'
+        );
     }
-    $lu = (new $parser())->parseFile("$dossier/finops/$f");
-    if (($lu['fatal'] ?? '') !== '') {
-        $etat = ($lu['fatal'] === 'missing_columns')
-            ? 'IGNORÉ (FOCUS non reconnu par cette version de FinOps, glpi-finops#105)'
-            : 'ÉCHEC (' . $lu['fatal'] . ')';
-        noter("finops/$f", 'FinOps, coûts', '-', $etat);
-        return;
-    }
-    $r = (new $importer())->import($lu, $entite, $f, (string) ($lu['format'] ?? 'csv'));
-    noter(
-        "finops/$f",
-        'FinOps, coûts (' . ($lu['format'] ?? 'csv') . ')',
-        $r['created'] . ' lignes créées, ' . $r['known'] . ' déjà connues, ' . $r['rejected'] . ' rejetées',
-        $r['import'] > 0 ? 'OK' : 'ÉCHEC'
-    );
 }
 
 // ---------------------------------------------------------------- Import de Docker Inventory.
