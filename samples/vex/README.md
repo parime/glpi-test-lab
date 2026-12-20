@@ -18,7 +18,8 @@ défaut, pas un document publié.
 
 Plugin **GRC** (glpi-iso27001-management), onglet **SBOM et VEX** d'une application, cadre
 **Importer un document VEX** (lecteur `src/Services/Sbom/SbomParser.php`, `parseVex`). Vérifié avec
-ce lecteur : 4 déclarations lues, statuts et justification reconnus, aucune erreur.
+ce lecteur : 4 déclarations lues, statuts et justification reconnus, aucune erreur. Import réel vérifié le 20/12/2026 sur une instance GLPI 12 de test
+avec GRC 2.114.0 (`ProductSbom::importVex`) : 4 déclarations enregistrées, puis purgées.
 
 ## Importer pas à pas
 

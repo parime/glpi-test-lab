@@ -20,7 +20,8 @@ Kubernetes en `cible/cible/deploiement.yaml`.
 Plugin **GRC** (glpi-iso27001-management), import des analyses d'infrastructure as code
 (issue parime/glpi-iso27001-management#1447, lecteur `src/Services/CodeSecurity/IacScanParser.php`).
 Vérifié avec ce lecteur : 45 constats Checkov, 48 constats KICS (JSON), 40 constats KICS (SARIF),
-37 constats Trivy, aucune erreur.
+37 constats Trivy, aucune erreur. L'import dans GLPI sera vérifié une fois cet import publié
+(PR parime/glpi-iso27001-management#1670 en cours).
 
 ## Importer pas à pas
 

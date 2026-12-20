@@ -22,7 +22,9 @@ d'un lot suivant).
 
 Plugin **GRC** (glpi-iso27001-management), onglet **SBOM et VEX** d'une application (lecteur
 `src/Services/Sbom/SbomParser.php`). Vérifié avec ce lecteur : aucune erreur, nombres de
-composants et de vulnérabilités ci-dessus.
+composants et de vulnérabilités ci-dessus. Import réel vérifié le 20/12/2026 sur une instance
+GLPI 12 de test avec GRC 2.114.0 (`ProductSbom::importSbom`) : les trois fichiers sont acceptés,
+composants et vulnérabilités enregistrés, puis purgés.
 
 ## Importer pas à pas
 
