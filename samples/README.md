@@ -60,6 +60,8 @@ Le conteneur peut aussi être donné en second argument (`samples/importer.sh im
 - Essai du 21/12/2026 (GLPI 12, GRC 2.114.0, FinOps 0.8.1) : aucun échec ; IaC `IGNORÉ` (import
   pas encore publié, parime/glpi-iso27001-management#1670) ; 7 SBOM, 2 VEX, 2 rapports de scanners,
   catalogue et profil OSCAL (149 mesures), 1 000 lignes FOCUS ; nettoyage complet, entité supprimée.
+  Même essai avec Docker Inventory 0.18.0 : quatre rapports Trivy et Grype importés, deux analyses
+  gardées (une par image), supprimées au nettoyage.
 - Code de sortie : 0 sans échec, 1 si un import a échoué, 2 en cas d'erreur d'usage.
 
 ## Formats qui demandent les VM du labo

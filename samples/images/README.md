@@ -25,7 +25,9 @@ du plugin (parime/glpi-docker-inventory#73, lecteur `src/Scan/ScanReportParser.p
 `ImageScan::import`). Vérifié le 21/12/2026 avec ce lecteur : les quatre fichiers sont reconnus
 (outil, image, tag, empreinte, date), nombres ci-dessus. Le plugin garde **une analyse par image,
 tag et empreinte** : importer le rapport de Grype après celui de Trivy pour la même image le
-remplace (comportement voulu du plugin).
+remplace (comportement voulu du plugin). Import réel vérifié le 21/12/2026 sur une instance
+GLPI 12 de test avec Docker Inventory 0.18.0, par [../importer.sh](../importer.sh) : quatre imports
+réussis (deux analyses gardées, une par image), puis supprimées.
 
 ## Importer pas à pas
 
