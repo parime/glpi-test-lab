@@ -1,0 +1,144 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "portail-php",
+  "documentNamespace": "http://trivy.dev/filesystem/portail-php-93a876be-845d-4dfb-9989-fe8a488d1674",
+  "creationInfo": {
+    "creators": [
+      "Organization: aquasecurity",
+      "Tool: trivy-0.76.1"
+    ],
+    "created": "2026-12-20T20:13:18Z"
+  },
+  "packages": [
+    {
+      "name": "composer.lock",
+      "SPDXID": "SPDXRef-Application-fcc2b9657353e848",
+      "downloadLocation": "NONE",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "primaryPackagePurpose": "APPLICATION",
+      "annotations": [
+        {
+          "annotator": "Tool: trivy-0.76.1",
+          "annotationDate": "2026-12-20T20:13:18Z",
+          "annotationType": "OTHER",
+          "comment": "Class: lang-pkgs"
+        },
+        {
+          "annotator": "Tool: trivy-0.76.1",
+          "annotationDate": "2026-12-20T20:13:18Z",
+          "annotationType": "OTHER",
+          "comment": "Type: composer"
+        }
+      ]
+    },
+    {
+      "name": "guzzlehttp/guzzle",
+      "SPDXID": "SPDXRef-Package-ddf54484c2ad3786",
+      "versionInfo": "7.4.0",
+      "supplier": "NOASSERTION",
+      "downloadLocation": "NONE",
+      "filesAnalyzed": false,
+      "sourceInfo": "package found in: composer.lock",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:composer/guzzlehttp/guzzle@7.4.0"
+        }
+      ],
+      "primaryPackagePurpose": "LIBRARY",
+      "annotations": [
+        {
+          "annotator": "Tool: trivy-0.76.1",
+          "annotationDate": "2026-12-20T20:13:18Z",
+          "annotationType": "OTHER",
+          "comment": "PkgID: guzzlehttp/guzzle@7.4.0"
+        },
+        {
+          "annotator": "Tool: trivy-0.76.1",
+          "annotationDate": "2026-12-20T20:13:18Z",
+          "annotationType": "OTHER",
+          "comment": "PkgType: composer"
+        }
+      ]
+    },
+    {
+      "name": "twig/twig",
+      "SPDXID": "SPDXRef-Package-4fa37d4df263adf9",
+      "versionInfo": "v3.4.2",
+      "supplier": "NOASSERTION",
+      "downloadLocation": "NONE",
+      "filesAnalyzed": false,
+      "sourceInfo": "package found in: composer.lock",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:composer/twig/twig@v3.4.2"
+        }
+      ],
+      "primaryPackagePurpose": "LIBRARY",
+      "annotations": [
+        {
+          "annotator": "Tool: trivy-0.76.1",
+          "annotationDate": "2026-12-20T20:13:18Z",
+          "annotationType": "OTHER",
+          "comment": "PkgID: twig/twig@v3.4.2"
+        },
+        {
+          "annotator": "Tool: trivy-0.76.1",
+          "annotationDate": "2026-12-20T20:13:18Z",
+          "annotationType": "OTHER",
+          "comment": "PkgType: composer"
+        }
+      ]
+    },
+    {
+      "name": "portail-php",
+      "SPDXID": "SPDXRef-Filesystem-a43b39d7952748ef",
+      "downloadLocation": "NONE",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "primaryPackagePurpose": "SOURCE",
+      "annotations": [
+        {
+          "annotator": "Tool: trivy-0.76.1",
+          "annotationDate": "2026-12-20T20:13:18Z",
+          "annotationType": "OTHER",
+          "comment": "SchemaVersion: 2"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-Application-fcc2b9657353e848",
+      "relatedSpdxElement": "SPDXRef-Package-4fa37d4df263adf9",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Application-fcc2b9657353e848",
+      "relatedSpdxElement": "SPDXRef-Package-ddf54484c2ad3786",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relatedSpdxElement": "SPDXRef-Filesystem-a43b39d7952748ef",
+      "relationshipType": "DESCRIBES"
+    },
+    {
+      "spdxElementId": "SPDXRef-Filesystem-a43b39d7952748ef",
+      "relatedSpdxElement": "SPDXRef-Application-fcc2b9657353e848",
+      "relationshipType": "CONTAINS"
+    }
+  ]
+}
