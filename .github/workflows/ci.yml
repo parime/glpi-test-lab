@@ -29,6 +29,21 @@ jobs:
         run: |
           docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:1.7.12 -color
 
+  faux-serveurs:
+    name: faux serveurs
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+      - name: Tests unitaires (bibliothèque standard de Python)
+        run: |
+          set -e
+          for d in stack/*/; do
+            if ls "$d"test_*.py >/dev/null 2>&1; then
+              echo "== $d"
+              python3 -m unittest discover -s "$d" -v
+            fi
+          done
+
   stacks:
     name: fichiers de stack
     runs-on: ubuntu-24.04

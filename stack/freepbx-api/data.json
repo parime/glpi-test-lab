@@ -1,0 +1,15 @@
+{
+  "_commentaire": "Postes fictifs du faux serveur FreePBX (glpi-test-lab). Champs tels que documentés par Sangoma : https://sangomakb.atlassian.net/wiki/spaces/PG/pages/25722965/Core+Module+GraphQL+APIs",
+  "extensions": [
+    {"extensionId": "1001", "name": "Accueil", "outboundCid": "0102030405", "description": "Accueil", "tech": "pjsip", "devicetype": "fixed"},
+    {"extensionId": "1002", "name": "Salle de réunion Nord", "outboundCid": "", "description": "Salle de réunion Nord", "tech": "pjsip", "devicetype": "fixed"},
+    {"extensionId": "1003", "name": "Alice Martin", "outboundCid": "", "description": "Alice Martin", "tech": "pjsip", "devicetype": "fixed", "emergencyCid": "0102030400"},
+    {"extensionId": "1004", "name": "Bruno Petit", "outboundCid": "", "description": "Bruno Petit", "tech": "pjsip", "devicetype": "fixed"},
+    {"extensionId": "1005", "name": "Chloé Durand", "outboundCid": "", "description": "Chloé Durand", "tech": "pjsip", "devicetype": "fixed"},
+    {"extensionId": "1006", "name": "Support informatique", "outboundCid": "0102030406", "description": "Support informatique", "tech": "pjsip", "devicetype": "fixed"},
+    {"extensionId": "1007", "name": "Entrepôt", "outboundCid": "", "description": "Entrepôt", "tech": "sip", "devicetype": "fixed"},
+    {"extensionId": "1008", "name": "Poste itinérant", "outboundCid": "", "description": "Poste itinérant", "tech": "pjsip", "devicetype": "adhoc"},
+    {"extensionId": "1009", "name": "1009", "outboundCid": "", "description": "1009", "tech": "pjsip", "devicetype": "fixed"},
+    {"extensionId": "2001", "name": "Direction", "outboundCid": "0102030407", "description": "Direction", "tech": "pjsip", "devicetype": "fixed"}
+  ]
+}
