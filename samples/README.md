@@ -18,9 +18,9 @@ l'importer pas à pas.
 | [scanners/](scanners/) | Nessus `.nessus` v2, Qualys VM XML | GRC, Parc > Sécurité du parc > Rapports des scanners | Tests de DefectDojo (BSD-3-Clause), hôtes remplacés par des adresses de documentation |
 | [oscal/](oscal/) | OSCAL 1.2.3 catalogue et profil | GRC, Configuration > Référentiels (catalogue OSCAL, profil OSCAL) | NIST, usnistgov/oscal-content (domaine public, CC0) |
 | [images/](images/) | Trivy JSON, Grype JSON (analyses d'images) | Docker Inventory, Parc > Inventaire Docker > Analyses importées | Trivy et Grype sur `alpine:3.19.0` et `nginx:1.25.3-alpine` |
-| [finops/](finops/) | FOCUS 1.0 CSV | FinOps, Gestion > FinOps > Import (FOCUS reconnu depuis parime/glpi-finops#105) | FinOps Foundation (CC BY 4.0), données anonymisées par l'éditeur |
-| [finops/aws-cur/](finops/aws-cur/) | AWS Cost and Usage Report CSV (CUR historique et CUR 2.0) | FinOps, Gestion > FinOps > Import (reconnu depuis parime/glpi-finops#3) | Construits d'après la documentation officielle d'AWS, données fictives |
-| [finops/azure/](finops/azure/) | Azure Cost Management « Cost and usage details » CSV (coût réel EA, coût amorti MCA) | FinOps, Gestion > FinOps > Import (reconnu depuis parime/glpi-finops#4) | Construits d'après la documentation officielle de Microsoft, données fictives |
+| [finops/](finops/) | FOCUS 1.0 CSV | FinOps, Gestion > FinOps > Import (FOCUS reconnu depuis FinOps 0.9.0, parime/glpi-finops#105) | FinOps Foundation (CC BY 4.0), données anonymisées par l'éditeur |
+| [finops/aws-cur/](finops/aws-cur/) | AWS Cost and Usage Report CSV (CUR historique et CUR 2.0) | FinOps, Gestion > FinOps > Import (reconnu depuis FinOps 0.9.0, parime/glpi-finops#3) | Construits d'après la documentation officielle d'AWS, données fictives |
+| [finops/azure/](finops/azure/) | Azure Cost Management « Cost and usage details » CSV (coût réel EA, coût amorti MCA) | FinOps, Gestion > FinOps > Import (reconnu depuis FinOps 0.9.0, parime/glpi-finops#4) | Construits d'après la documentation officielle de Microsoft, données fictives |
 
 Chaque fichier a été lu sans erreur par le lecteur correspondant du plugin (nombres de constats,
 de composants et de déclarations dans les README).

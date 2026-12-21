@@ -31,7 +31,7 @@ sont utiles à l'import.
 
 Plugin **FinOps** (glpi-finops), import des coûts (**Gestion > FinOps > Import**, lecteur
 `src/Import/CsvCostParser.php` et `src/Import/AwsCurFormat.php`), reconnu depuis
-parime/glpi-finops#3 (PR parime/glpi-finops#107). Les versions plus anciennes refusent ces
+FinOps 0.9.0 (parime/glpi-finops#3, PR parime/glpi-finops#107). Les versions plus anciennes refusent ces
 fichiers avec `missing_columns`. Le fournisseur importé est `aws`, le coût `UnblendedCost` ; les
 étiquettes du CUR historique sont reprises sans le préfixe `user:`.
 
