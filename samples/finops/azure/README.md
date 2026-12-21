@@ -29,7 +29,7 @@ attendus : 163,545666 EUR (EA) et 0,60 EUR (MCA).
 
 Plugin **FinOps** (glpi-finops), import des coûts (**Gestion > FinOps > Import**, lecteur
 `src/Import/CsvCostParser.php` et `src/Import/AzureCostFormat.php`), reconnu depuis
-parime/glpi-finops#4 (PR parime/glpi-finops#108). Les versions plus anciennes refusent ces
+FinOps 0.9.0 (parime/glpi-finops#4, PR parime/glpi-finops#108). Les versions plus anciennes refusent ces
 fichiers avec `missing_columns`. Le coût importé est `CostInBillingCurrency`, le fournisseur
 `azure`.
 

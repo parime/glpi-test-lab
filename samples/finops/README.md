@@ -19,9 +19,9 @@ https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS-Sample-Data (fichier
 Plugin **FinOps** (glpi-finops), import des coûts (**Gestion > FinOps > Import**, lecteur
 `src/Import/CsvCostParser.php`).
 
-FOCUS est reconnu depuis parime/glpi-finops#105 (les versions plus anciennes refusent ce fichier
-avec `missing_columns`). Import réel vérifié le 21/12/2026 sur une instance GLPI 12 de test avec
-FinOps 0.8.1, par [../importer.sh](../importer.sh) : format reconnu « focus », 1 000 lignes créées,
+FOCUS est reconnu depuis FinOps 0.9.0 (parime/glpi-finops#105 ; les versions plus anciennes
+refusent ce fichier avec `missing_columns`). Import réel vérifié le 21/12/2026 sur une instance
+GLPI 12 de test avec la branche dev de FinOps qui a donné la 0.9.0, par [../importer.sh](../importer.sh) : format reconnu « focus », 1 000 lignes créées,
 aucune rejetée ; relancé, 1 000 lignes déjà connues et aucune créée ; puis tout supprimé.
 
 ## Importer pas à pas
