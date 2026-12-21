@@ -232,6 +232,9 @@ const FICHIERS_FINOPS = [
     'focus-1.0-sample.csv'              => 'FOCUS, glpi-finops#105',
     'aws-cur/aws-cur-legacy-sample.csv' => 'AWS CUR, glpi-finops#3',
     'aws-cur/aws-cur-2.0-sample.csv'    => 'AWS CUR, glpi-finops#3',
+    // Un seul des deux exports Azure par période en vrai ; ici deux périmètres fictifs distincts.
+    'azure/azure-ea-actual-sample.csv'     => 'Azure Cost Management, glpi-finops#4',
+    'azure/azure-mca-amortized-sample.csv' => 'Azure Cost Management, glpi-finops#4',
 ];
 
 function importerFinops(int $entite, string $dossier): void
