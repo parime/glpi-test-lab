@@ -34,6 +34,7 @@ PJSIPShowContacts, Logoff), mêmes extensions, 8 contacts enregistrés avec IP e
 | `vaultwarden` | `vaultwarden/server:1.37.5-alpine` | https://localhost:8150 | https://vaultwarden:80 | aucun : GRC importe les exports CSV de `bw` ([vaultwarden.md](vaultwarden.md)) |
 | `freepbx-api` | `python:3.13.18-alpine3.24` (faux serveur) | http://localhost:8170 | http://freepbx-api:8080 | client API `glpi-lecture`, secret `LAB_FREEPBX_API_CLIENT_SECRET` (jeton OAuth2 client_credentials) |
 | `asterisk-ami` | `python:3.13.18-alpine3.24` (faux serveur) | localhost:8171 (TCP) | asterisk-ami:5038 | compte AMI `glpi-lecture`, secret `LAB_ASTERISK_AMI_SECRET` |
+| `wazo-api` | `python:3.13.18-alpine3.24` (faux serveur) | http://localhost:8172 | http://wazo-api:8080 | compte wazo-auth `glpi-lecture`, mot de passe `LAB_WAZO_API_PASSWORD` (ACL de lecture des appareils, lignes et utilisateurs) |
 
 Mots de passe, jetons et secrets se trouvent **uniquement dans `.env`** (ignoré par git) et dans
 `secrets/` (clés de Harbor, htpasswd), tous deux générés sur le poste. Ne jamais les recopier dans

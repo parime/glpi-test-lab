@@ -1,0 +1,41 @@
+{
+  "tenants": [
+    {"uuid": "3c1a8f2e-5b7d-4e19-a6c4-0f2d9b8e7a11", "name": "Labo", "parent": null},
+    {"uuid": "7e4b2d90-1c3f-4a85-b2d6-9a0e5f1c3b22", "name": "Agence Lyon", "parent": "3c1a8f2e-5b7d-4e19-a6c4-0f2d9b8e7a11"}
+  ],
+  "users": [
+    {"id": 1, "uuid": "a1f0c2d4-0001-4b6e-9c3a-5d7e8f901001", "firstname": "Alice", "lastname": "Martin", "email": "alice.martin@labo.example", "tenant": "3c1a8f2e-5b7d-4e19-a6c4-0f2d9b8e7a11"},
+    {"id": 2, "uuid": "a1f0c2d4-0002-4b6e-9c3a-5d7e8f901002", "firstname": "Bruno", "lastname": "Petit", "email": "bruno.petit@labo.example", "tenant": "3c1a8f2e-5b7d-4e19-a6c4-0f2d9b8e7a11"},
+    {"id": 3, "uuid": "a1f0c2d4-0003-4b6e-9c3a-5d7e8f901003", "firstname": "Chloé", "lastname": "Bernard", "email": "chloe.bernard@labo.example", "tenant": "3c1a8f2e-5b7d-4e19-a6c4-0f2d9b8e7a11"},
+    {"id": 4, "uuid": "a1f0c2d4-0004-4b6e-9c3a-5d7e8f901004", "firstname": "David", "lastname": "Roux", "email": null, "tenant": "3c1a8f2e-5b7d-4e19-a6c4-0f2d9b8e7a11"},
+    {"id": 5, "uuid": "a1f0c2d4-0005-4b6e-9c3a-5d7e8f901005", "firstname": "Émilie", "lastname": "Fournier", "email": "emilie.fournier@labo.example", "tenant": "3c1a8f2e-5b7d-4e19-a6c4-0f2d9b8e7a11"},
+    {"id": 6, "uuid": "a1f0c2d4-0006-4b6e-9c3a-5d7e8f901006", "firstname": "Accueil", "lastname": "", "email": null, "tenant": "3c1a8f2e-5b7d-4e19-a6c4-0f2d9b8e7a11"},
+    {"id": 7, "uuid": "a1f0c2d4-0007-4b6e-9c3a-5d7e8f901007", "firstname": "Gaël", "lastname": "Mercier", "email": "gael.mercier@labo.example", "tenant": "3c1a8f2e-5b7d-4e19-a6c4-0f2d9b8e7a11"},
+    {"id": 8, "uuid": "a1f0c2d4-0008-4b6e-9c3a-5d7e8f901008", "firstname": "Hugo", "lastname": "Lambert", "email": "hugo.lambert@labo.example", "tenant": "7e4b2d90-1c3f-4a85-b2d6-9a0e5f1c3b22"}
+  ],
+  "devices": [
+    {"id": "1f3a5c7e9b2d4f6a8c0e1a3b5c7d9e01", "mac": "80:5e:c0:11:22:01", "ip": "192.0.2.41", "sn": "805EC0112201", "vendor": "Yealink", "model": "T54W", "version": "96.86.0.70", "plugin": "wazo-yealink-v86", "description": "Bureau 101", "tenant": "3c1a8f2e-5b7d-4e19-a6c4-0f2d9b8e7a11"},
+    {"id": "2b4d6f8a0c2e4a6c8e0a2c4e6a8c0e02", "mac": "64:16:7f:11:22:02", "ip": "192.0.2.42", "sn": "64167F112202", "vendor": "Polycom", "model": "VVX450", "version": "6.4.3.5054", "plugin": "wazo-polycom-6.4", "description": "Bureau 102", "tenant": "3c1a8f2e-5b7d-4e19-a6c4-0f2d9b8e7a11"},
+    {"id": "3c5e7a9c1e3a5c7e9a1c3e5a7c9e1a03", "mac": "00:04:13:11:22:03", "ip": "192.0.2.43", "sn": "000413112203", "vendor": "Snom", "model": "D785", "version": "10.1.73.16", "plugin": "wazo-snom-10.1", "description": "Bureau 103", "tenant": "3c1a8f2e-5b7d-4e19-a6c4-0f2d9b8e7a11"},
+    {"id": "4d6f8b0d2f4b6d8f0b2d4f6b8d0f2b04", "mac": "00:0b:82:11:22:04", "ip": "192.0.2.44", "sn": "000B82112204", "vendor": "Grandstream", "model": "GXP2170", "version": "1.0.11.6", "plugin": "wazo-grandstream-1.0.11", "description": "Bureau 104", "tenant": "3c1a8f2e-5b7d-4e19-a6c4-0f2d9b8e7a11"},
+    {"id": "5e7a9c1e3a5c7e9a1c3e5a7c9e1a3c05", "mac": "0c:38:3e:11:22:05", "ip": "192.0.2.45", "sn": "0C383E112205", "vendor": "Fanvil", "model": "X4U", "version": "2.12.1", "plugin": "wazo-fanvil-serie-x", "description": "Salle de réunion", "tenant": "3c1a8f2e-5b7d-4e19-a6c4-0f2d9b8e7a11"},
+    {"id": "6f8b0d2f4b6d8f0b2d4f6b8d0f2b4d06", "mac": "00:08:5d:11:22:06", "ip": "192.0.2.46", "sn": "00085D112206", "vendor": "Aastra", "model": "6867i", "version": "4.3.0.2036", "plugin": "wazo-aastra-4.3.0", "description": "Accueil", "tenant": "3c1a8f2e-5b7d-4e19-a6c4-0f2d9b8e7a11"},
+    {"id": "7a9c1e3a5c7e9a1c3e5a7c9e1a3c5e07", "mac": "7c:2f:80:11:22:07", "ip": "192.0.2.47", "sn": "7C2F80112207", "vendor": "Gigaset", "model": "N670 IP PRO", "version": "2.48.0", "plugin": "wazo-gigaset-N870", "description": "Entrepôt (DECT)", "tenant": "3c1a8f2e-5b7d-4e19-a6c4-0f2d9b8e7a11"},
+    {"id": "8b0d2f4b6d8f0b2d4f6b8d0f2b4d6f08", "mac": "80:5e:c0:11:22:08", "ip": "192.0.2.48", "sn": "805EC0112208", "vendor": "Yealink", "model": "T46U", "version": "108.86.0.45", "plugin": "wazo-yealink-v86", "description": "Bureau 108, deux lignes", "tenant": "3c1a8f2e-5b7d-4e19-a6c4-0f2d9b8e7a11"},
+    {"id": "9c1e3a5c7e9a1c3e5a7c9e1a3c5e7a09", "mac": "80:5e:c0:11:22:09", "ip": "192.0.2.49", "sn": null, "vendor": "Yealink", "model": "T31P", "version": null, "plugin": null, "status": "autoprov", "description": "", "tenant": "3c1a8f2e-5b7d-4e19-a6c4-0f2d9b8e7a11"},
+    {"id": "ad2f4b6d8f0b2d4f6b8d0f2b4d6f8b10", "mac": "64:16:7f:11:22:10", "ip": "198.51.100.50", "sn": "64167F112210", "vendor": "Polycom", "model": "VVX250", "version": "6.4.3.5054", "plugin": "wazo-polycom-6.4", "description": "Lyon, bureau 1", "tenant": "7e4b2d90-1c3f-4a85-b2d6-9a0e5f1c3b22"}
+  ],
+  "lines": [
+    {"id": 1, "name": "k3n9xq1a", "endpoint_uuid": "e0000000-0000-4000-8000-000000000001", "exten": "1001", "user": "a1f0c2d4-0001-4b6e-9c3a-5d7e8f901001", "device": "1f3a5c7e9b2d4f6a8c0e1a3b5c7d9e01", "position": 1, "provisioning_code": "100101", "tenant": "3c1a8f2e-5b7d-4e19-a6c4-0f2d9b8e7a11"},
+    {"id": 2, "name": "p7w2mf4b", "endpoint_uuid": "e0000000-0000-4000-8000-000000000002", "exten": "1002", "user": "a1f0c2d4-0002-4b6e-9c3a-5d7e8f901002", "device": "2b4d6f8a0c2e4a6c8e0a2c4e6a8c0e02", "position": 1, "provisioning_code": "100202", "tenant": "3c1a8f2e-5b7d-4e19-a6c4-0f2d9b8e7a11"},
+    {"id": 3, "name": "r5t8hz3c", "endpoint_uuid": "e0000000-0000-4000-8000-000000000003", "exten": "1003", "user": "a1f0c2d4-0003-4b6e-9c3a-5d7e8f901003", "device": "3c5e7a9c1e3a5c7e9a1c3e5a7c9e1a03", "position": 1, "provisioning_code": "100303", "tenant": "3c1a8f2e-5b7d-4e19-a6c4-0f2d9b8e7a11"},
+    {"id": 4, "name": "b2v6nc8d", "endpoint_uuid": "e0000000-0000-4000-8000-000000000004", "exten": "1004", "user": "a1f0c2d4-0004-4b6e-9c3a-5d7e8f901004", "device": "4d6f8b0d2f4b6d8f0b2d4f6b8d0f2b04", "position": 1, "provisioning_code": "100404", "tenant": "3c1a8f2e-5b7d-4e19-a6c4-0f2d9b8e7a11"},
+    {"id": 5, "name": "j4x1qa7e", "endpoint_uuid": "e0000000-0000-4000-8000-000000000005", "exten": "1005", "device": "5e7a9c1e3a5c7e9a1c3e5a7c9e1a3c05", "position": 1, "provisioning_code": "100505", "tenant": "3c1a8f2e-5b7d-4e19-a6c4-0f2d9b8e7a11"},
+    {"id": 6, "name": "m9c3ld5f", "endpoint_uuid": "e0000000-0000-4000-8000-000000000006", "exten": "1006", "user": "a1f0c2d4-0006-4b6e-9c3a-5d7e8f901006", "device": "6f8b0d2f4b6d8f0b2d4f6b8d0f2b4d06", "position": 1, "provisioning_code": "100606", "tenant": "3c1a8f2e-5b7d-4e19-a6c4-0f2d9b8e7a11"},
+    {"id": 7, "name": "s6y0kw2g", "endpoint_uuid": "e0000000-0000-4000-8000-000000000007", "exten": "1007", "user": "a1f0c2d4-0007-4b6e-9c3a-5d7e8f901007", "device": "7a9c1e3a5c7e9a1c3e5a7c9e1a3c5e07", "position": 1, "provisioning_code": "100707", "tenant": "3c1a8f2e-5b7d-4e19-a6c4-0f2d9b8e7a11"},
+    {"id": 8, "name": "t1u4pe9h", "endpoint_uuid": "e0000000-0000-4000-8000-000000000008", "exten": "1009", "user": "a1f0c2d4-0005-4b6e-9c3a-5d7e8f901005", "device": "8b0d2f4b6d8f0b2d4f6b8d0f2b4d6f08", "position": 2, "provisioning_code": "100808", "tenant": "3c1a8f2e-5b7d-4e19-a6c4-0f2d9b8e7a11"},
+    {"id": 9, "name": "v8g5rb1i", "endpoint_uuid": "e0000000-0000-4000-8000-000000000009", "exten": "1008", "user": "a1f0c2d4-0005-4b6e-9c3a-5d7e8f901005", "device": "8b0d2f4b6d8f0b2d4f6b8d0f2b4d6f08", "position": 1, "provisioning_code": "100909", "tenant": "3c1a8f2e-5b7d-4e19-a6c4-0f2d9b8e7a11"},
+    {"id": 10, "name": "w2h7sc3j", "endpoint_uuid": "e0000000-0000-4000-8000-000000000010", "exten": "1010", "user": "a1f0c2d4-0002-4b6e-9c3a-5d7e8f901002", "webrtc": true, "provisioning_code": "101010", "tenant": "3c1a8f2e-5b7d-4e19-a6c4-0f2d9b8e7a11"},
+    {"id": 11, "name": "x4k9td5k", "endpoint_uuid": "e0000000-0000-4000-8000-000000000011", "exten": "2001", "user": "a1f0c2d4-0008-4b6e-9c3a-5d7e8f901008", "device": "ad2f4b6d8f0b2d4f6b8d0f2b4d6f8b10", "position": 1, "provisioning_code": "200111", "tenant": "7e4b2d90-1c3f-4a85-b2d6-9a0e5f1c3b22"}
+  ]
+}

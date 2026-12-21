@@ -43,6 +43,7 @@ marche à côté). Les valeurs sont la mémoire résidente, cache de pages compr
 | `vaultwarden` (hors profil `docker`) | Vaultwarden 1.37 (SQLite) | 44 Mio | 128 Mio |
 | `freepbx-api` (profil `telephonie-api`) | faux serveur FreePBX (Python, bibliothèque standard) | 13 Mio | 64 Mio |
 | `asterisk-ami` (profil `telephonie-api`) | faux serveur AMI (Python, bibliothèque standard) | 9 Mio | 64 Mio |
+| `wazo-api` (profil `telephonie-api`) | faux serveur Wazo (Python, bibliothèque standard) | 17 Mio | 64 Mio |
 | piles `lab-demo` et `lab-demo-harbor` | 8 petits services | 34 + 31 Mio | 272 Mio (par réplica) |
 | **profil `docker`** | tout | **environ 0,9 Gio** | |
 | **profil `docker-leger`** | sans Harbor ni Forgejo | **environ 0,4 Gio** | |
