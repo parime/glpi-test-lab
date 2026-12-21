@@ -1,0 +1,62 @@
+# Brique « asterisk-ami » : faux serveur AMI (Asterisk Manager Interface) pour l'Inventaire
+# téléphonie (parime/glpi-telephony-inventory#24), en attendant Asterisk 22 réel avec des postes SIPp
+# (#10). Il rejoue seulement le protocole et les réponses documentés :
+#   Login, Logoff, PJSIPShowEndpoints (EndpointList), PJSIPShowContacts (ContactList) ; toute autre
+#   action reçoit l'erreur « Invalid/unknown command » d'Asterisk.
+# Documentation : https://docs.asterisk.org/Configuration/Interfaces/Asterisk-Manager-Interface-AMI/AMI-v2-Specification/ ;
+# https://docs.asterisk.org/Latest_API/API_Documentation/AMI_Actions/PJSIPShowContacts/ ;
+# https://docs.asterisk.org/Latest_API/API_Documentation/AMI_Events/ContactList/
+#
+# Données : 10 extensions fictives, 8 contacts enregistrés (stack/asterisk-ami/data.json). Compte AMI
+# glpi-lecture, secret LAB_ASTERISK_AMI_SECRET de .env (généré par ./lab init).
+# AMI (TCP, sans TLS) sur localhost:8171, depuis GLPI : asterisk-ami:5038.
+
+services:
+  ami:
+    image: ${LAB_PYTHON_IMAGE:-python:3.13.18-alpine3.24}
+    command: ["python", "/app/server.py"]
+    user: "65534:65534"
+    environment:
+      AMI_USERNAME: glpi-lecture
+      AMI_SECRET: "${LAB_ASTERISK_AMI_SECRET:?secret absent, lancer ./lab init}"
+      AMI_DATA: /app/data.json
+      AMI_PORT: "5038"
+      PYTHONDONTWRITEBYTECODE: "1"
+    configs:
+      - source: server
+        target: /app/server.py
+      - source: data
+        target: /app/data.json
+    ports:
+      - target: 5038
+        published: 8171
+        protocol: tcp
+        mode: ingress
+    networks:
+      default: {}
+      lab-net:
+        aliases: [asterisk-ami]
+    deploy:
+      restart_policy:
+        condition: any
+        delay: 10s
+      resources:
+        limits:
+          memory: 64M
+          cpus: "0.25"
+        reservations:
+          memory: 16M
+
+configs:
+  server:
+    name: lab-asterisk-ami-server-${LAB_CONFIG_VERSION:-0}
+    file: ./asterisk-ami/server.py
+  data:
+    name: lab-asterisk-ami-data-${LAB_CONFIG_VERSION:-0}
+    file: ./asterisk-ami/data.json
+
+networks:
+  default:
+    driver: overlay
+  lab-net:
+    external: true

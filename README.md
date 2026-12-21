@@ -106,7 +106,7 @@ bout en bout : [docs/vaultwarden.md](docs/vaultwarden.md).
 bash stack/vaultwarden/hook.sh export    # membres.csv et elements.csv, sans aucun secret
 ```
 
-## Faux serveur FreePBX (brique `freepbx-api`)
+## Faux serveurs de téléphonie (briques `freepbx-api` et `asterisk-ami`)
 
 Faux serveur de l'API GraphQL de FreePBX (jeton OAuth2 `client_credentials`, requêtes
 `fetchAllExtensions`, `fetchAllCoreDevices`…), bâti sur la documentation officielle de Sangoma, pour
@@ -115,6 +115,14 @@ l'Inventaire téléphonie. Dix postes fictifs, aucune mutation, environ 13 Mio.
 ```sh
 ./lab up freepbx-api                     # http://localhost:8170, depuis GLPI http://freepbx-api:8080
 python3 -m unittest discover -s stack/freepbx-api   # tests du faux serveur (aussi en CI)
+```
+
+Même principe pour l'AMI d'Asterisk (brique `asterisk-ami`, profil `telephonie-api`) : Login,
+PJSIPShowEndpoints, PJSIPShowContacts et Logoff selon la documentation d'Asterisk, mêmes
+extensions, 8 contacts enregistrés avec adresse IP, User-Agent et état.
+
+```sh
+./lab up asterisk-ami                    # localhost:8171 (TCP), depuis GLPI asterisk-ami:5038
 ```
 
 ## Démarrage rapide

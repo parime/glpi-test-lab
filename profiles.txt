@@ -14,4 +14,4 @@ docker-leger  portainer wud wud8 registry traefik
 # securite    wazuh
 # telephonie  freepbx
 # Lot téléphonie, en attendant le vrai FreePBX (#6) : faux serveur de son API GraphQL.
-telephonie-api  freepbx-api
+telephonie-api  freepbx-api asterisk-ami
