@@ -1,0 +1,5 @@
+bill_payer_account_id,line_item_usage_account_id,line_item_line_item_type,line_item_usage_start_date,line_item_usage_end_date,line_item_product_code,line_item_resource_id,line_item_unblended_cost,line_item_currency_code,product_servicecode,product_region_code
+111122223333,444455556666,Usage,2026-11-01T00:00:00Z,2026-11-01T01:00:00Z,AmazonEC2,i-0demo0000000001,0.0928,USD,AmazonEC2,eu-west-3
+111122223333,444455556666,Usage,2026-11-01T00:00:00Z,2026-11-02T00:00:00Z,AmazonS3,demo-bucket-logs,0.0115,USD,AmazonS3,eu-west-3
+111122223333,444455556666,Credit,2026-11-01T00:00:00Z,2026-12-01T00:00:00Z,AmazonEC2,,-0.05,USD,AmazonEC2,
+111122223333,444455556666,Tax,2026-11-01T00:00:00Z,2026-12-01T00:00:00Z,AmazonEC2,,0.0278,USD,AmazonEC2,
