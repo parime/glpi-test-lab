@@ -1,0 +1,62 @@
+# Brique « freepbx-api » : faux serveur de l'API GraphQL de FreePBX (module API), pour l'Inventaire
+# téléphonie (parime/glpi-telephony-inventory#23). Le vrai FreePBX reste prévu dans l'issue #6 ;
+# ce faux serveur, léger (une trentaine de Mio), rejoue seulement les réponses documentées :
+#   jeton OAuth2 client_credentials : POST /admin/api/api/token
+#   requêtes GraphQL en lecture : POST /admin/api/api/gql (fetchAllExtensions, fetchExtension,
+#   fetchAllCoreDevices, fetchCoreDevice)
+# Documentation : https://sangomakb.atlassian.net/wiki/spaces/FCD/pages/10354832/FreePBX+GraphQL+Provisioning+Tutorial ;
+# https://sangomakb.atlassian.net/wiki/spaces/PG/pages/25722965/Core+Module+GraphQL+APIs
+#
+# Données : 10 postes fictifs (stack/freepbx-api/data.json). Client API glpi-lecture, secret
+# LAB_FREEPBX_API_CLIENT_SECRET de .env (généré par ./lab init).
+# API sur http://localhost:8170, depuis GLPI : http://freepbx-api:8080.
+
+services:
+  api:
+    image: ${LAB_PYTHON_IMAGE:-python:3.13.18-alpine3.24}
+    command: ["python", "/app/server.py"]
+    user: "65534:65534"
+    environment:
+      FREEPBX_CLIENT_ID: glpi-lecture
+      FREEPBX_CLIENT_SECRET: "${LAB_FREEPBX_API_CLIENT_SECRET:?secret absent, lancer ./lab init}"
+      FREEPBX_DATA: /app/data.json
+      FREEPBX_PORT: "8080"
+      PYTHONDONTWRITEBYTECODE: "1"
+    configs:
+      - source: server
+        target: /app/server.py
+      - source: data
+        target: /app/data.json
+    ports:
+      - target: 8080
+        published: 8170
+        protocol: tcp
+        mode: ingress
+    networks:
+      default: {}
+      lab-net:
+        aliases: [freepbx-api]
+    deploy:
+      restart_policy:
+        condition: any
+        delay: 10s
+      resources:
+        limits:
+          memory: 64M
+          cpus: "0.25"
+        reservations:
+          memory: 16M
+
+configs:
+  server:
+    name: lab-freepbx-api-server-${LAB_CONFIG_VERSION:-0}
+    file: ./freepbx-api/server.py
+  data:
+    name: lab-freepbx-api-data-${LAB_CONFIG_VERSION:-0}
+    file: ./freepbx-api/data.json
+
+networks:
+  default:
+    driver: overlay
+  lab-net:
+    external: true

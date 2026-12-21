@@ -106,6 +106,17 @@ bout en bout : [docs/vaultwarden.md](docs/vaultwarden.md).
 bash stack/vaultwarden/hook.sh export    # membres.csv et elements.csv, sans aucun secret
 ```
 
+## Faux serveur FreePBX (brique `freepbx-api`)
+
+Faux serveur de l'API GraphQL de FreePBX (jeton OAuth2 `client_credentials`, requêtes
+`fetchAllExtensions`, `fetchAllCoreDevices`…), bâti sur la documentation officielle de Sangoma, pour
+l'Inventaire téléphonie. Dix postes fictifs, aucune mutation, environ 13 Mio.
+
+```sh
+./lab up freepbx-api                     # http://localhost:8170, depuis GLPI http://freepbx-api:8080
+python3 -m unittest discover -s stack/freepbx-api   # tests du faux serveur (aussi en CI)
+```
+
 ## Démarrage rapide
 
 Depuis Git Bash :

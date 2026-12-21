@@ -15,7 +15,10 @@ images officielles épinglées. Toutes les données sont fictives.
 ## Briques
 
 Hors du profil `docker` : la brique `vaultwarden` (coffre-fort de mots de passe, comptes à
-privilèges de GRC), décrite dans [vaultwarden.md](vaultwarden.md).
+privilèges de GRC), décrite dans [vaultwarden.md](vaultwarden.md), et la brique `freepbx-api`
+(profil `telephonie-api`), faux serveur de l'API GraphQL de FreePBX pour l'Inventaire téléphonie,
+en attendant le vrai FreePBX (#6) : il ne rejoue que les réponses documentées par Sangoma (liens
+dans `stack/freepbx-api.yml` et `stack/freepbx-api/server.py`), sur 10 postes fictifs.
 
 | Brique | Image | Adresse sur le poste | Adresse depuis GLPI (lab-net) | Compte pour GLPI |
 |---|---|---|---|---|
@@ -27,6 +30,7 @@ privilèges de GRC), décrite dans [vaultwarden.md](vaultwarden.md).
 | `forgejo` | `codeberg.org/forgejo/forgejo:15.0.12` | http://localhost:8140 | http://forgejo:3000 | jeton en lecture de `glpi-lecture` |
 | `traefik` | `traefik:v3.7.19` et `traefik:v2.11.63` | API :8145 (v3), :8146 (v2), entrée web :8147 | http://traefik:8080, http://traefik2:8080 | `glpi-lecture`, authentification basique |
 | `vaultwarden` | `vaultwarden/server:1.37.5-alpine` | https://localhost:8150 | https://vaultwarden:80 | aucun : GRC importe les exports CSV de `bw` ([vaultwarden.md](vaultwarden.md)) |
+| `freepbx-api` | `python:3.13.18-alpine3.24` (faux serveur) | http://localhost:8170 | http://freepbx-api:8080 | client API `glpi-lecture`, secret `LAB_FREEPBX_API_CLIENT_SECRET` (jeton OAuth2 client_credentials) |
 
 Mots de passe, jetons et secrets se trouvent **uniquement dans `.env`** (ignoré par git) et dans
 `secrets/` (clés de Harbor, htpasswd), tous deux générés sur le poste. Ne jamais les recopier dans
