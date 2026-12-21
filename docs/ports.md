@@ -28,6 +28,7 @@ Tous les services sont publiés sur `localhost` par le réseau ingress de Swarm.
 | 8150 | lab-vaultwarden | Vaultwarden (HTTPS, autorité locale) |
 | 8170 | lab-freepbx-api | faux serveur de l'API GraphQL de FreePBX |
 | 8171 | lab-asterisk-ami | faux serveur AMI d'Asterisk (TCP) |
+| 8172 | lab-wazo-api | faux serveur de l'API REST de Wazo Platform (wazo-auth, wazo-confd) |
 
 La CI vérifie que les ports publiés des briques sont dans 8120-8199 et qu'aucun n'est publié deux
 fois.

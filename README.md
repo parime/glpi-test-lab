@@ -106,7 +106,7 @@ bout en bout : [docs/vaultwarden.md](docs/vaultwarden.md).
 bash stack/vaultwarden/hook.sh export    # membres.csv et elements.csv, sans aucun secret
 ```
 
-## Faux serveurs de téléphonie (briques `freepbx-api` et `asterisk-ami`)
+## Faux serveurs de téléphonie (briques `freepbx-api`, `asterisk-ami` et `wazo-api`)
 
 Faux serveur de l'API GraphQL de FreePBX (jeton OAuth2 `client_credentials`, requêtes
 `fetchAllExtensions`, `fetchAllCoreDevices`…), bâti sur la documentation officielle de Sangoma, pour
@@ -123,6 +123,16 @@ extensions, 8 contacts enregistrés avec adresse IP, User-Agent et état.
 
 ```sh
 ./lab up asterisk-ami                    # localhost:8171 (TCP), depuis GLPI asterisk-ami:5038
+```
+
+Et pour Wazo Platform (brique `wazo-api`, profil `telephonie-api`) : jeton wazo-auth, puis
+appareils, lignes et utilisateurs de wazo-confd en lecture seule, selon les spécifications OpenAPI
+publiées par Wazo. Dix appareils de huit marques sur deux tenants, une ligne WebRTC sans appareil,
+un appareil en attente de provisionnement ; toute écriture est refusée comme pour un compte sans
+ACL d'écriture.
+
+```sh
+./lab up wazo-api                        # http://localhost:8172, depuis GLPI http://wazo-api:8080
 ```
 
 ## Démarrage rapide

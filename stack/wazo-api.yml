@@ -1,0 +1,63 @@
+# Brique « wazo-api » : faux serveur de l'API REST de Wazo Platform, pour l'Inventaire téléphonie
+# (parime/glpi-telephony-inventory#25). Le vrai Wazo dans une VM reste prévu dans l'issue #10 ;
+# ce faux serveur, léger (moins de 20 Mio), rejoue seulement les réponses documentées :
+#   jeton : POST /api/auth/0.1/token (wazo-auth, authentification basique)
+#   lecture : GET /api/confd/1.1/devices, /lines, /users (wazo-confd, en-tête X-Auth-Token)
+# Documentation : https://wazo-platform.org/documentation ;
+# https://github.com/wazo-platform/wazo-auth/blob/master/wazo_auth/plugins/http/tokens/api.yml ;
+# https://github.com/wazo-platform/wazo-confd/blob/master/wazo_confd/plugins/device/api.yml
+#
+# Données : 10 appareils, 11 lignes, 8 utilisateurs fictifs sur deux tenants
+# (stack/wazo-api/data.json). Compte glpi-lecture, mot de passe LAB_WAZO_API_PASSWORD de .env
+# (généré par ./lab init), ACL confd.devices.read, confd.lines.read et confd.users.read seulement.
+# API sur http://localhost:8172, depuis GLPI : http://wazo-api:8080.
+
+services:
+  api:
+    image: ${LAB_PYTHON_IMAGE:-python:3.13.18-alpine3.24}
+    command: ["python", "/app/server.py"]
+    user: "65534:65534"
+    environment:
+      WAZO_USERNAME: glpi-lecture
+      WAZO_PASSWORD: "${LAB_WAZO_API_PASSWORD:?mot de passe absent, lancer ./lab init}"
+      WAZO_DATA: /app/data.json
+      WAZO_PORT: "8080"
+      PYTHONDONTWRITEBYTECODE: "1"
+    configs:
+      - source: server
+        target: /app/server.py
+      - source: data
+        target: /app/data.json
+    ports:
+      - target: 8080
+        published: 8172
+        protocol: tcp
+        mode: ingress
+    networks:
+      default: {}
+      lab-net:
+        aliases: [wazo-api]
+    deploy:
+      restart_policy:
+        condition: any
+        delay: 10s
+      resources:
+        limits:
+          memory: 64M
+          cpus: "0.25"
+        reservations:
+          memory: 16M
+
+configs:
+  server:
+    name: lab-wazo-api-server-${LAB_CONFIG_VERSION:-0}
+    file: ./wazo-api/server.py
+  data:
+    name: lab-wazo-api-data-${LAB_CONFIG_VERSION:-0}
+    file: ./wazo-api/data.json
+
+networks:
+  default:
+    driver: overlay
+  lab-net:
+    external: true
