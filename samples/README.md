@@ -20,6 +20,7 @@ l'importer pas à pas.
 | [images/](images/) | Trivy JSON, Grype JSON (analyses d'images) | Docker Inventory, Parc > Inventaire Docker > Analyses importées | Trivy et Grype sur `alpine:3.19.0` et `nginx:1.25.3-alpine` |
 | [finops/](finops/) | FOCUS 1.0 CSV | FinOps, Gestion > FinOps > Import (FOCUS reconnu depuis parime/glpi-finops#105) | FinOps Foundation (CC BY 4.0), données anonymisées par l'éditeur |
 | [finops/aws-cur/](finops/aws-cur/) | AWS Cost and Usage Report CSV (CUR historique et CUR 2.0) | FinOps, Gestion > FinOps > Import (reconnu depuis parime/glpi-finops#3) | Construits d'après la documentation officielle d'AWS, données fictives |
+| [finops/azure/](finops/azure/) | Azure Cost Management « Cost and usage details » CSV (coût réel EA, coût amorti MCA) | FinOps, Gestion > FinOps > Import (reconnu depuis parime/glpi-finops#4) | Construits d'après la documentation officielle de Microsoft, données fictives |
 
 Chaque fichier a été lu sans erreur par le lecteur correspondant du plugin (nombres de constats,
 de composants et de déclarations dans les README).
@@ -45,7 +46,7 @@ Le conteneur peut aussi être donné en second argument (`samples/importer.sh im
   (SBOM, VEX) ou par rapport IaC, les imports de scanners et de coûts dans cette entité, le
   référentiel OSCAL « Labo samples : NIST SP 800-53 LOW ».
 - **Ce qui est importé** : rapports IaC (si la version de GRC a cet import, sinon `IGNORÉ`),
-  SBOM et VEX, rapports Nessus et Qualys, catalogue OSCAL puis son profil, échantillon FOCUS et rapports AWS CUR
+  SBOM et VEX, rapports Nessus et Qualys, catalogue OSCAL puis son profil, échantillon FOCUS, rapports AWS CUR et exports Azure
   dans FinOps (si le plugin est actif et reconnaît ces formats), analyses d'images Trivy et Grype dans Docker
   Inventory (si le plugin est actif et a l'import des analyses).
 - **Relancer** l'import est sans danger : les rapports déjà importés sont reconnus, les lignes de
