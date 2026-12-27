@@ -106,7 +106,7 @@ bout en bout : [docs/vaultwarden.md](docs/vaultwarden.md).
 bash stack/vaultwarden/hook.sh export    # membres.csv et elements.csv, sans aucun secret
 ```
 
-## Faux serveurs de téléphonie (briques `freepbx-api`, `asterisk-ami` et `wazo-api`)
+## Faux serveurs de téléphonie (briques `freepbx-api`, `asterisk-ami`, `wazo-api` et `3cx-api`)
 
 Faux serveur de l'API GraphQL de FreePBX (jeton OAuth2 `client_credentials`, requêtes
 `fetchAllExtensions`, `fetchAllCoreDevices`…), bâti sur la documentation officielle de Sangoma, pour
@@ -133,6 +133,16 @@ ACL d'écriture.
 
 ```sh
 ./lab up wazo-api                        # http://localhost:8172, depuis GLPI http://wazo-api:8080
+```
+
+Et pour 3CX (brique `3cx-api`, profil `telephonie-api`), produit payant : jeton d'un client d'API
+puis postes SIP et utilisateurs de l'API de configuration (XAPI) en lecture seule, selon la
+documentation officielle de 3CX et sa spécification OpenAPI (liens dans `stack/3cx-api/server.py`).
+Onze postes SIP de cinq marques, dont un rattaché à une file d'attente, un sans extension et un pas
+encore enregistré ; pages de 50 éléments au plus ; toute écriture est refusée (403) et comptée.
+
+```sh
+./lab up 3cx-api                         # http://localhost:8173, depuis GLPI http://3cx-api:8080
 ```
 
 ## Démarrage rapide
