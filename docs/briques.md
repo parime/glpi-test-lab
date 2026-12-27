@@ -35,6 +35,7 @@ PJSIPShowContacts, Logoff), mêmes extensions, 8 contacts enregistrés avec IP e
 | `freepbx-api` | `python:3.13.18-alpine3.24` (faux serveur) | http://localhost:8170 | http://freepbx-api:8080 | client API `glpi-lecture`, secret `LAB_FREEPBX_API_CLIENT_SECRET` (jeton OAuth2 client_credentials) |
 | `asterisk-ami` | `python:3.13.18-alpine3.24` (faux serveur) | localhost:8171 (TCP) | asterisk-ami:5038 | compte AMI `glpi-lecture`, secret `LAB_ASTERISK_AMI_SECRET` |
 | `wazo-api` | `python:3.13.18-alpine3.24` (faux serveur) | http://localhost:8172 | http://wazo-api:8080 | compte wazo-auth `glpi-lecture`, mot de passe `LAB_WAZO_API_PASSWORD` (ACL de lecture des appareils, lignes et utilisateurs) |
+| `3cx-api` | `python:3.13.18-alpine3.24` (faux serveur) | http://localhost:8173 | http://3cx-api:8080 | client d'API `glpi_inventaire`, clé `LAB_3CX_API_SECRET` (lecture des postes SIP et des utilisateurs) |
 
 Mots de passe, jetons et secrets se trouvent **uniquement dans `.env`** (ignoré par git) et dans
 `secrets/` (clés de Harbor, htpasswd), tous deux générés sur le poste. Ne jamais les recopier dans

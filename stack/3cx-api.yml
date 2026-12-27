@@ -1,0 +1,64 @@
+# Brique « 3cx-api » : faux serveur de l'API de configuration de 3CX (XAPI, version 20), pour
+# l'Inventaire téléphonie (parime/glpi-telephony-inventory#36). 3CX est payant : ce faux serveur,
+# léger, ne rejoue que les réponses décrites par la documentation officielle de 3CX :
+#   jeton : POST /connect/token (client d'API, client_credentials, corps x-www-form-urlencoded)
+#   lecture : GET /xapi/v1/SipDevices, /xapi/v1/Users, /xapi/v1/Defs (en-tête Authorization: Bearer)
+# Documentation : https://www.3cx.com/docs/configuration-rest-api/ ;
+# https://www.3cx.com/docs/configuration-rest-api-endpoints/ ;
+# https://github.com/3cx/xapi-tutorial/blob/main/swagger.yaml
+#
+# Données : 11 postes SIP et 8 utilisateurs fictifs (stack/3cx-api/data.json). Client d'API
+# glpi_inventaire, clé LAB_3CX_API_SECRET de .env (générée par ./lab init). Pages de 50 éléments au
+# plus (TCX_MAX_PAGE), pour vérifier qu'un client suit @odata.count.
+# API sur http://localhost:8173, depuis GLPI : http://3cx-api:8080.
+
+services:
+  api:
+    image: ${LAB_PYTHON_IMAGE:-python:3.13.18-alpine3.24}
+    command: ["python", "/app/server.py"]
+    user: "65534:65534"
+    environment:
+      TCX_CLIENT_ID: glpi_inventaire
+      TCX_CLIENT_SECRET: "${LAB_3CX_API_SECRET:?clé absente, lancer ./lab init}"
+      TCX_DATA: /app/data.json
+      TCX_PORT: "8080"
+      TCX_MAX_PAGE: "50"
+      PYTHONDONTWRITEBYTECODE: "1"
+    configs:
+      - source: server
+        target: /app/server.py
+      - source: data
+        target: /app/data.json
+    ports:
+      - target: 8080
+        published: 8173
+        protocol: tcp
+        mode: ingress
+    networks:
+      default: {}
+      lab-net:
+        aliases: [3cx-api]
+    deploy:
+      restart_policy:
+        condition: any
+        delay: 10s
+      resources:
+        limits:
+          memory: 64M
+          cpus: "0.25"
+        reservations:
+          memory: 16M
+
+configs:
+  server:
+    name: lab-3cx-api-server-${LAB_CONFIG_VERSION:-0}
+    file: ./3cx-api/server.py
+  data:
+    name: lab-3cx-api-data-${LAB_CONFIG_VERSION:-0}
+    file: ./3cx-api/data.json
+
+networks:
+  default:
+    driver: overlay
+  lab-net:
+    external: true

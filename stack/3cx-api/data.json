@@ -1,0 +1,25 @@
+{
+  "users": [
+    {"id": 29, "first": "Alice", "last": "Martin", "number": "100", "email": "alice.martin@labo.example", "role": "system_owners"},
+    {"id": 30, "first": "Bruno", "last": "Petit", "number": "101", "email": "bruno.petit@labo.example"},
+    {"id": 31, "first": "Chloé", "last": "Bernard", "number": "102", "email": "chloe.bernard@labo.example"},
+    {"id": 32, "first": "David", "last": "Roux", "number": "103", "email": ""},
+    {"id": 33, "first": "Émilie", "last": "Fournier", "number": "104", "email": "emilie.fournier@labo.example"},
+    {"id": 34, "first": "Accueil", "last": "", "number": "105", "email": ""},
+    {"id": 35, "first": "Gaël", "last": "Mercier", "number": "106", "email": "gael.mercier@labo.example"},
+    {"id": 36, "first": "Hugo", "last": "Lambert", "number": "107", "email": "hugo.lambert@labo.example"}
+  ],
+  "devices": [
+    {"id": 1, "number": "100", "mac": "805EC0363601", "ip": "192.0.2.81", "vendor": "Yealink", "model": "T54W", "firmware": "96.86.0.70", "user_agent": "Yealink SIP-T54W 96.86.0.70"},
+    {"id": 2, "number": "101", "mac": "64167F363602", "ip": "192.0.2.82", "vendor": "Poly", "model": "VVX450", "firmware": "6.4.3.5054", "user_agent": "PolycomVVX-VVX_450-UA/6.4.3.5054"},
+    {"id": 3, "number": "102", "mac": "000413363603", "ip": "192.0.2.83", "vendor": "Snom", "model": "D785", "firmware": "10.1.73.16", "user_agent": "snomD785/10.1.73.16"},
+    {"id": 4, "number": "103", "mac": "000B82363604", "ip": "192.0.2.84", "vendor": "Grandstream", "model": "GXP2170", "firmware": "1.0.11.6", "user_agent": "Grandstream GXP2170 1.0.11.6"},
+    {"id": 5, "number": "104", "mac": "0C383E363605", "ip": "192.0.2.85", "vendor": "Fanvil", "model": "X4U", "firmware": "2.12.6", "user_agent": "Fanvil X4U 2.12.6"},
+    {"id": 6, "number": "105", "mac": "805EC0363606", "ip": "192.0.2.86", "vendor": "Yealink", "model": "T46U", "firmware": "108.86.0.45", "user_agent": "Yealink SIP-T46U 108.86.0.45"},
+    {"id": 7, "number": "106", "mac": "805EC0363607", "ip": "192.0.2.87", "vendor": "Yealink", "model": "W76P", "firmware": "146.85.0.20", "user_agent": "Yealink W76P 146.85.0.20", "online": false},
+    {"id": 8, "number": "107", "mac": "000413363608", "ip": null, "vendor": "Snom", "model": "D735", "firmware": "10.1.73.16", "user_agent": "snomD735/10.1.73.16"},
+    {"id": 9, "number": "800", "dn_type": "Queue", "dn_name": "File support", "mac": "805EC0363609", "ip": "192.0.2.89", "vendor": "Yealink", "model": "CP965", "firmware": "143.86.0.5", "user_agent": "Yealink CP965 143.86.0.5"},
+    {"id": 10, "mac": "805EC036360A", "ip": "192.0.2.90", "vendor": "Yealink", "model": "T31P", "firmware": "124.86.0.75", "user_agent": "Yealink SIP-T31P 124.86.0.75"},
+    {"id": 11, "number": "101"}
+  ]
+}
